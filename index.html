@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ФК Наполи — Главная</title>
+  <style>
+    :root {
+      --bg: #0f211c;
+      --card: #18342d;
+      --card-soft: #1e4138;
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.72);
+      --green: #22c55e;
+      --green-bright: #4ade80;
+      --white-stripe: rgba(255, 255, 255, 0.22);
+      --green-dark: #1b3b34;
+      --green-darker: #142d27;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(155deg, var(--green-darker) 0%, var(--bg) 55%, #0a1713 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 16px 48px;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, var(--green-darker) 0%, var(--green-dark) 60%, #1f473e 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .header-stripes {
+      position: absolute;
+      top: -24px;
+      right: 16px;
+      bottom: -24px;
+      display: flex;
+      align-items: stretch;
+      gap: 2cm;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header-stripe {
+      width: 6px;
+      background: var(--white-stripe);
+      transform: skewX(-24deg);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-row,
+    header nav {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-emblem {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    }
+
+    .title {
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .sub {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    nav a,
+    nav button.nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav button.nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    nav a.active {
+      background: var(--green);
+      color: #081711;
+    }
+
+    .section-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #16332c 0%, var(--green-dark) 55%, #122822 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    }
+
+    .section-card > :not(.match-stripes-full) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .match-stripes-full {
+      position: absolute;
+      inset: -24px 0;
+      padding: 0 24px;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .match-stripes-group {
+      display: flex;
+      align-items: stretch;
+      gap: 2cm;
+    }
+
+    .white-stripe {
+      width: 6px;
+      background: var(--white-stripe);
+      transform: skewX(-24deg);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--green-bright);
+      margin-bottom: 14px;
+    }
+
+    /* История клуба */
+    .history-layout {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .history-text {
+      flex: 1 1 auto;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .history-text p + p {
+      margin-top: 10px;
+    }
+
+    .history-photo-box {
+      flex: 0 0 280px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(9, 22, 18, 0.65);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .history-photo-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(74, 222, 128, 0.55);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .history-photo {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .history-layout {
+        flex-direction: column;
+      }
+      .history-photo-box {
+        width: 100%;
+        flex: none;
+      }
+      .history-photo {
+        height: 210px;
+      }
+    }
+
+    /* Увеличение фото (лайтбокс) */
+    .photo-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 12, 10, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .photo-lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .photo-lightbox-inner {
+      position: relative;
+      max-width: min(92vw, 960px);
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: block;
+      cursor: zoom-out;
+    }
+
+    .photo-lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #142d27;
+      color: #ffffff;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .photo-lightbox-close:hover {
+      background: var(--green);
+      color: #081711;
+      border-color: var(--green);
+    }
+
+    /* Предстоящий матч */
+    .next-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .matchup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin: 4px 0 16px;
+    }
+
+    .team-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 120px;
+    }
+
+    .team-logo {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .team-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      text-align: center;
+    }
+
+    .vs-colon {
+      font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    .match-tour {
+      text-align: center;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .match-datetime {
+      text-align: center;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .match-venue {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .countdown-label {
+      text-align: center;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(72px, 130px));
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cd-box {
+      background: rgba(9, 22, 18, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-size: clamp(1.45rem, 3.6vw, 2.1rem);
+      font-weight: 900;
+      color: var(--green-bright);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-unit {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .match-status-banner {
+      text-align: center;
+      font-size: clamp(1.3rem, 3.2vw, 1.9rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--green-bright);
+      background: rgba(9, 22, 18, 0.75);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 12px;
+      padding: 16px 20px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .match-status-banner.finished {
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    /* Прошедшие матчи */
+    .past-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .past-card {
+      width: 100%;
+      text-align: left;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(9, 22, 18, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .past-card:hover {
+      border-color: rgba(74, 222, 128, 0.55);
+      background: rgba(16, 38, 32, 0.82);
+      transform: translateY(-1px);
+    }
+
+    .past-card.selected {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.14);
+    }
+
+    .past-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .past-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .past-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .past-meta-teams {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .past-meta-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .score-pill {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green-bright);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .score-pill.loss {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .score-pill.draw {
+      background: rgba(148, 163, 184, 0.24);
+      border-color: rgba(203, 213, 225, 0.42);
+    }
+
+    .past-card.selected .score-pill {
+      background: var(--green);
+      color: #081711;
+    }
+
+    .past-card.selected .score-pill.loss {
+      background: rgba(239, 68, 68, 0.42);
+      color: var(--green-bright);
+    }
+
+    .past-card.selected .score-pill.draw {
+      background: rgba(148, 163, 184, 0.42);
+      color: var(--green-bright);
+    }
+
+    .match-stats-box {
+      display: none;
+      margin-top: 16px;
+      scroll-margin-top: 20px;
+      background: rgba(9, 22, 18, 0.72);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .match-stats-box.open {
+      display: block;
+    }
+
+    .stats-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-match-title {
+      font-weight: 900;
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+
+    .stats-close {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .stats-close:hover {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .protocol-item {
+      background: rgba(24, 52, 45, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .protocol-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-bright);
+      margin-bottom: 8px;
+    }
+
+    .protocol-team-line {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.5;
+    }
+
+    .protocol-team-line + .protocol-team-line {
+      margin-top: 6px;
+    }
+
+    .protocol-team-line strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      .protocol-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Турнирная таблица */
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 580px;
+    }
+
+    thead th {
+      background: #6b6e6d;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 10px 8px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    thead th:first-child {
+      text-align: left;
+      padding-left: 12px;
+      width: 44px;
+    }
+
+    thead th:nth-child(2) {
+      text-align: left;
+    }
+
+    thead th:last-child {
+      border-right: none;
+    }
+
+    tbody td {
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody td:first-child {
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 700;
+      width: 44px;
+    }
+
+    tbody td.col-team {
+      text-align: left;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    tbody td.col-pts {
+      font-weight: 900;
+      color: var(--green-bright);
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    tbody tr.napoli-row {
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    /* Именинники */
+    .birthdays-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .birthday-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(9, 22, 18, 0.68);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .birthday-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(74, 222, 128, 0.55);
+      background: rgba(16, 38, 32, 0.85);
+    }
+
+    .birthday-card.is-today {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.58);
+    }
+
+    .birthday-card.is-today .birthday-player {
+      color: var(--green-bright);
+    }
+
+    .birthday-info {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .birthday-player {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .birthday-photo {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: top center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(24, 52, 45, 0.65);
+    }
+
+    /* Полноэкранная плашка Билеты */
+    .tickets-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 35%, rgba(28, 66, 56, 0.95) 0%, rgba(10, 22, 18, 0.98) 78%);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .tickets-overlay.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .tickets-modal {
+      width: 100%;
+      max-width: 640px;
+      background: linear-gradient(150deg, rgba(27, 59, 52, 0.96) 0%, rgba(17, 36, 30, 0.98) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 20px;
+      padding: 34px 28px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(74, 222, 128, 0.16);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.25s ease;
+    }
+
+    .tickets-overlay.is-open .tickets-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .tickets-heading {
+      font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--green-bright);
+    }
+
+    .tickets-text {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(9, 20, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: clamp(1.02rem, 2.3vw, 1.16rem);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .tickets-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .tickets-close-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 26px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #22c55e;
+      color: #081711;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.32);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .tickets-close-btn:hover {
+      background: var(--green-bright);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 560px) {
+      .header-emblem {
+        width: 48px;
+        height: 48px;
+      }
+      .countdown {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .team-logo {
+        width: 76px;
+        height: 76px;
+      }
+      .tickets-modal {
+        padding: 26px 18px 22px;
+      }
+    }
+
+    /* Падающий снег */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1500;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -12px;
+      border-radius: 50%;
+      background: #ffffff;
+      opacity: 0.75;
+      pointer-events: none;
+      animation-name: snow-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snow-fall {
+      0% {
+        transform: translate3d(0, -12px, 0);
+      }
+      100% {
+        transform: translate3d(var(--drift, 24px), 105vh, 0);
+      }
+    }
+
+    /* Шапка Санты поверх эмблемы */
+    .emblem-santa {
+      position: relative;
+      display: inline-block;
+    }
+
+    .emblem-santa::after {
+      content: '';
+      position: absolute;
+      top: -43px;
+      left: -70px;
+      width: 58px;
+      height: 44px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70"><path d="M15 45 C15 25, 45 5, 75 8 C85 9, 88 18, 82 25 C75 30, 80 40, 78 45 Z" fill="%23e03131"/><path d="M68 40 C62 30, 50 25, 45 15 C45 5, 70 8, 75 14" fill="%23b91c1c"/><circle cx="82" cy="27" r="8" fill="%23ffffff"/><path d="M10 40 C10 37, 76 37, 76 40 C76 50, 10 50, 10 40 Z" fill="%23ffffff"/><ellipse cx="15" cy="45" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="25" cy="46" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="35" cy="46" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="45" cy="46" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="55" cy="46" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="65" cy="45" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="73" cy="44" rx="6" ry="4" fill="%23ffffff"/></svg>') no-repeat center;
+      background-size: contain;
+      pointer-events: none;
+      z-index: 5;
+      transform: rotate(5deg);
+    }
+
+    /* Новогодняя гирлянда между блоками */
+    .holiday-garland {
+      position: relative;
+      height: 28px;
+      margin: 10px 0 14px;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: flex-start;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .holiday-garland::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 1%;
+      right: 1%;
+      height: 12px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .holiday-garland span {
+      position: relative;
+      top: 12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 45% 45%;
+      animation: garland-blink 1.8s ease-in-out infinite alternate;
+    }
+
+    .holiday-garland span::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 2px;
+      width: 6px;
+      height: 4px;
+      background: #2b332f;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .holiday-garland span:nth-child(odd) {
+      top: 15px;
+    }
+
+    .holiday-garland span:nth-child(4n+1) {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation-delay: 0s;
+    }
+
+    .holiday-garland span:nth-child(4n+2) {
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff;
+      animation-delay: 0.4s;
+    }
+
+    .holiday-garland span:nth-child(4n+3) {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+      animation-delay: 0.8s;
+    }
+
+    .holiday-garland span:nth-child(4n) {
+      background: #facc15;
+      box-shadow: 0 0 10px #facc15;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes garland-blink {
+      0% {
+        opacity: 0.45;
+        filter: brightness(0.8);
+      }
+      100% {
+        opacity: 1;
+        filter: brightness(1.35);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <div class="header-stripes" aria-hidden="true">
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+      </div>
+
+      <div class="brand-row">
+        <img src="napoli.png" alt="Эмблема ФК Наполи" class="header-emblem">
+        <div class="emblem-santa"></div>
+        <div>
+          <div class="title">ФК НАПОЛИ САРАТОВ</div>
+          <div class="sub">Est. 2020 • Официальный клубный сайт</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="index.html" class="active">Главная</a>
+        <a href="roster.html">Состав</a>
+        <a href="achievements.html">Достижения</a>
+        <button type="button" class="nav-btn" id="tickets-open-btn">Билеты</button>
+      </nav>
+    </header>
+
+    <div class="holiday-garland" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- ИСТОРИЯ КЛУБА -->
+    <section class="section-card">
+      <div class="section-title">История клуба</div>
+      <div class="history-layout">
+        <div class="history-text" id="club-history">
+          <p>
+            С весны на лето 2015 года, преступность в Саратове снизилась в несколько раз. Причиной тому стало, что все маргинальные личности собирались вместе на, так называемой, "Легенда-Арена". Ребята каждый собирались и оттачивали своё мастерство во владении с мячом. Это не осталось без внимания Васильева Михаила, который собрал команду и заявил для участия в двором любительском футбольном турнире. 
+          </p>
+          <p>
+            Спустя время, Васильева Михаила начала угнетать ситуация, что никто не может вовремя скинуть денежные средства за игру и он сложил полномочия, при это оставаясь действующим игроком. Капитанская повязка перешла к Лемехову Максиму.
+          </p>
+          <p>
+            Под рукодством Лемехова Максима, команда всё также боролась с фаворитами своей лиги, но продержалась недолго. Ориентировочно, осенью 2016 года, команда приостановила футбольную деятельность.
+          </p>
+          <p>
+            В 2020 году, покинувший команду по определённым обстоятельствам, под рукодством Лемехова Максима, Николай Салов вернул команду к жизни. Благодаря грамотной тактике, состоящих из трёх таймов, где первые два тайма - дополнительные, а третий тайм основной, команда взяла 2 чемпионских титула в Высшей Лиги СОФЛ. По сей день, неаполитанцы всё также дают конкуренцию своим соперникам.
+          </p>
+          <p>
+            По сей день, неаполитанцы всё также дают конкуренцию своим соперникам.
+          </p>
+        </div>
+
+        <div class="history-photo-box" id="history-photo-trigger" title="Нажмите, чтобы увеличить фото">
+          <img src="napoliadfs.png" alt="История ФК Наполи Саратов" class="history-photo" id="history-photo-img">
+        </div>
+      </div>
+    </section>
+
+    <div class="holiday-garland" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- ПРЕДСТОЯЩИЙ МАТЧ -->
+    <section class="section-card">
+      <div class="match-stripes-full" aria-hidden="true">
+        <div class="match-stripes-group">
+          <span class="white-stripe"></span>
+          <span class="white-stripe"></span>
+          <span class="white-stripe"></span>
+        </div>
+        <div class="match-stripes-group">
+          <span class="white-stripe"></span>
+          <span class="white-stripe"></span>
+          <span class="white-stripe"></span>
+        </div>
+      </div>
+
+      <div class="next-badge">Предстоящий матч</div>
+
+      <div class="matchup">
+        <div class="team-box">
+          <img src="napoli.png" alt="Наполи" class="team-logo">
+          <div class="team-name">Наполи</div>
+        </div>
+
+        <div class="vs-colon">:</div>
+
+        <div class="team-box">
+          <img src="rosmarin.png" alt="РОЗМАРИН" class="team-logo">
+          <div class="team-name">РОЗМАРИН</div>
+        </div>
+      </div>
+
+      <div class="match-tour"><strong>10 тур</strong></div>
+      <div class="match-datetime" id="next-match-dt"><strong>13 декабря 2026 · 21:40</strong></div>
+      <div class="match-venue">Спорткомплекс ГЦНК, Саратов</div>
+
+      <div id="match-status-area" data-match-date="2026-12-13T21:40:00+04:00" data-duration-minutes="60">
+        <div class="countdown-label" id="countdown-label">До матча осталось</div>
+        <div class="countdown" id="countdown">
+          <div class="cd-box">
+            <div class="cd-num" id="cd-days">00</div>
+            <div class="cd-unit">Дней</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cd-hours">00</div>
+            <div class="cd-unit">Часов</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cd-minutes">00</div>
+            <div class="cd-unit">Минут</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cd-seconds">00</div>
+            <div class="cd-unit">Секунд</div>
+          </div>
+        </div>
+        <div class="match-status-banner" id="match-live-status" style="display: none;"></div>
+      </div>
+    </section>
+
+    <!-- ПРОШЕДШИЕ МАТЧИ -->
+    <section class="section-card">
+      <div class="section-title">Прошедшие матчи</div>
+      <div class="past-list" id="past-list"></div>
+
+      <div class="match-stats-box" id="match-stats-box">
+        <div class="stats-header">
+          <div class="stats-match-title" id="stats-title">Протокол матча</div>
+          <button type="button" class="stats-close" id="stats-close">Закрыть</button>
+        </div>
+        <div class="protocol-grid" id="protocol-grid"></div>
+      </div>
+    </section>
+
+    <!-- ТУРНИРНАЯ ТАБЛИЦА -->
+    <section class="section-card">
+      <div class="section-title">Турнирная таблица</div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>М</th>
+              <th>Команда</th>
+              <th>И</th>
+              <th>В</th>
+              <th>Н</th>
+              <th>П</th>
+              <th>З</th>
+              <th>П</th>
+              <th>+/-</th>
+              <th>О</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- БЛОК ИМЕНИННИКИ (после турнирной таблицы) -->
+    <section class="section-card" id="birthdays-section" style="display: none;">
+      <div class="section-title">Именинники</div>
+      <div id="birthdays-list" class="birthdays-list"></div>
+    </section>
+  </div>
+
+  <!-- Полноэкранная плашка «Билеты» -->
+  <div class="tickets-overlay" id="tickets-overlay" role="dialog" aria-modal="true" aria-labelledby="tickets-heading">
+    <div class="tickets-modal">
+      <h2 class="tickets-heading" id="tickets-heading">БИЛЕТЫ</h2>
+      <p class="tickets-text">
+        Чё угораешь? Какие ёп билеты??? У нас нет ни ресурсов, ни спонсора, ни игровых кондиций. Забудь вообще. Это сделано чисто чичи-гага половить.
+      </p>
+      <div class="tickets-actions">
+        <button type="button" class="tickets-close-btn" id="tickets-close-btn">Понял, ушёл пить пиво</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ФОТО -->
+  <div class="photo-lightbox" id="photo-lightbox" aria-hidden="true">
+    <div class="photo-lightbox-inner" id="photo-lightbox-inner">
+      <button type="button" class="photo-lightbox-close" id="photo-lightbox-close" aria-label="Закрыть фото">&times;</button>
+      <img src="" alt="" id="photo-lightbox-img">
+    </div>
+  </div>
+
+  <!-- Модальное окно проверки литража -->
+  <div id="beer-modal" class="beer-overlay" style="display: none;">
+    <div class="beer-box">
+      <div class="beer-title">Сколько литров пива вы выпиваете за неделю?</div>
+      <p class="beer-sub">Клубный фейс-контроль ФК Наполи</p>
+
+      <div class="beer-input-row">
+        <input type="number" id="beer-input" min="0" step="0.5" placeholder="Например: 25" />
+        <button type="button" id="beer-btn">Проверить</button>
+      </div>
+
+      <div id="beer-result" class="beer-result"></div>
+
+      <button type="button" id="beer-enter" class="beer-enter-btn" style="display: none;">
+        Перейти на сайт
+      </button>
+    </div>
+  </div>
+
+  <style>
+    .beer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 19, 16, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10000;
+    }
+
+    .beer-box {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(145deg, #142d27 0%, #1b3b34 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 24px 22px;
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .beer-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .beer-sub {
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .beer-input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .beer-input-row input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(10, 23, 19, 0.75);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: bold;
+      outline: none;
+    }
+
+    .beer-input-row input:focus {
+      border-color: #4ade80;
+    }
+
+    .beer-input-row button,
+    .beer-enter-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: none;
+      background: #22c55e;
+      color: #081711;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .beer-input-row button:hover,
+    .beer-enter-btn:hover {
+      background: #4ade80;
+    }
+
+    .beer-result {
+      margin-top: 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.4;
+      min-height: 22px;
+    }
+
+    .beer-enter-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .beer-enter-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+  </style>
+
+  <!-- Кнопка возврата наверх при прокрутке до низа -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Наверх" title="Наверх">
+    ↑
+  </button>
+
+  <style>
+    .scroll-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, #1b3b34 0%, #142d27 100%);
+      color: #ffffff;
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+      z-index: 9998;
+    }
+
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      background: #22c55e;
+      color: #081711;
+      border-color: #4ade80;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 560px) {
+      .scroll-top-btn {
+        right: 14px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+
+  <script>
+    // Лайтбокс для фото из истории клуба
+    const historyTriggerEl = document.getElementById('history-photo-trigger');
+    const historyPhotoImgEl = document.getElementById('history-photo-img');
+    const lightboxEl = document.getElementById('photo-lightbox');
+    const lightboxImgEl = document.getElementById('photo-lightbox-img');
+    const lightboxCloseEl = document.getElementById('photo-lightbox-close');
+
+    function openLightbox() {
+      const currentSrc = historyPhotoImgEl.getAttribute('src');
+      if (!currentSrc) return;
+      lightboxImgEl.src = currentSrc;
+      lightboxImgEl.alt = historyPhotoImgEl.alt || 'Фотография клуба';
+      lightboxEl.classList.add('open');
+      lightboxEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove('open');
+      lightboxEl.setAttribute('aria-hidden', 'true');
+    }
+
+    historyTriggerEl.addEventListener('click', openLightbox);
+    lightboxCloseEl.addEventListener('click', closeLightbox);
+    lightboxImgEl.addEventListener('click', closeLightbox);
+
+    lightboxEl.addEventListener('click', (e) => {
+      if (e.target === lightboxEl) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxEl.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+
+    const pastMatches = [
+      {
+        id: 'm9',
+        dateTime: '9 Тур · 08.12.2026 · 20:00',
+        homeName: 'Наполи',
+        homeLogo: 'napoli.png',
+        awayName: 'Драйв',
+        awayLogo: 'drayv1.png',
+        score: '12 : 5',
+        goals: { home: 'Кривчиков Илья - 3, Салов Николай -2, Орлов Константин - 2, Утешев Марат - 2, Мазенков Ярослав, Васильев Михаил, Сыс Р(А)', away: 'Сыс Р -  2, Яковлев А, Каблов С, Юшечкин Р' },
+        assists: { home: 'Кривчиков Илья - 2, Мазенков Ярослав - 2, Салов Николай, Юртайкин Вадим, Орлов Константин, Утешев Марат', away: 'Каблов С - 3, Груздев А' },
+        yellowCards: { home: 'Мазенков Ярослав, Косарыгин Михаил', away: 'Яковлев А' },
+        redCards: { home: '—', away: '—' }
+      },
+      {
+        id: 'm1',
+        dateTime: '8 Тур · 29.11.2026 · 22:30',
+        homeName: 'Наполи',
+        homeLogo: 'napoli.png',
+        awayName: 'Поволжье',
+        awayLogo: 'povolz.png',
+        score: '9 : 6',
+        goals: {
+          home: 'Утешев Марат - 3, Быков Сергей - 2, Ферзилов Заур - 2, Васильев Михаил - 1, Салов Николай - 1',
+          away: 'Пармон М - 2, Жусупов Д, Халилов И, Оглы Г, Луцков А'
+        },
+        assists: {
+          home: 'Быков Сергей - 3, Утешев Марат, Салов Николай, Васильев Михаил',
+          away: 'Бажуткин В - 2, Луцков А, Моисей В, Халилов И'
+        },
+        yellowCards: {
+          home: '—',
+          away: '—'
+        },
+        redCards: {
+          home: '—',
+          away: '—'
+        }
+      },
+      {
+        id: 'm2',
+        dateTime: '7 тур · 22.11.2026 · 22:30',
+        homeName: 'Наполи',
+        homeLogo: 'napoli.png',
+        awayName: 'CLYON',
+        awayLogo: 'clyon1.png',
+        score: '3 : 1',
+        goals: { home: 'Салов Николай, Ферзилов Заур, Орлов Константин', away: 'Григорьев М' },
+        assists: { home: '—', away: 'Чекунов Д' },
+        yellowCards: { home: '—', away: 'Григорьев М, Давыдов Е' },
+        redCards: { home: '—', away: '—' }
+      },
+      {
+        id: 'm3',
+        dateTime: '6 Тур · 17.11.2026 20:00',
+        homeName: 'Легенда',
+        homeLogo: 'legend.png',
+        awayName: 'Наполи',
+        awayLogo: 'napoli.png',
+        score: '7 : 7',
+        goals: { home: 'Кузнецов М - 2, Уснунц З - 2, Побегай Е, Новосельцев Р, Ферзилов Заур(А)', away: 'Утешев Марат - 4, Кривчиков Илья - 2, Юртайкин Вадим' },
+        assists: { home: 'Кузнецов М - 2, Уснунц З, Минтиян И', away: 'Салов Николай - 2, Кривчиков Илья -2, Юртайкин Вадим, Утешев Марат' },
+        yellowCards: { home: 'Новосельцев Р', away: 'Юртайкин Вадим' },
+        redCards: { home: '—', away: '—' }
+      },
+      {
+        id: 'm4',
+        dateTime: '5 Тур · 8.11.2026 21:40',
+        homeName: 'Целинстрой',
+        homeLogo: 'chelinstroy1.png',
+        awayName: 'Наполи',
+        awayLogo: 'napoli.png',
+        score: '5 : 3',
+        goals: { home: 'Баранов Н, Пашиев Р, Неверов П, Зибров Е, Богатырев А', away: 'Косарыгин Михаил, Мазенков Ярослав, Орлов Константин' },
+        assists: { home: 'Пашиев Р', away: 'Мазенков Ярослав' },
+        yellowCards: { home: 'Пашиев Р', away: '—' },
+        redCards: { home: '—', away: '—' }
+      },
+      {
+        id: 'm5',
+        dateTime: '4 Тур · 1.11.2026 21:40',
+        homeName: 'Фортуна',
+        homeLogo: 'fortuna.png',
+        awayName: 'Наполи',
+        awayLogo: 'napoli.png',
+        score: '4 : 11',
+        goals: { home: 'Дураков Д - 2, Тимаров А, Пелинг Т', away: 'Салов Николай - 2, Васильев Михаил - 2, Ферзилов Заур - 2, Кривчиков Илья - 2, Косарыгин Михаил, Быков Сергей, Утешев Марат' },
+        assists: { home: 'Усачев С - 2, Пириев Э, Тимаров А', away: 'Васильев Михаил - 2, Ферзилов Заур - 2, Кривчиков Илья - 2, Утешев Марат - 2, Салов Николай ' },
+        yellowCards: { home: '—', away: '—' },
+        redCards: { home: '—', away: '—' }
+      },
+      {
+        id: 'm6',
+        dateTime: '3 Тур · 27.10.2026 22:30',
+        homeName: 'Наполи',
+        homeLogo: 'napoli.png',
+        awayName: 'Новотулка',
+        awayLogo: 'novotylka.png',
+        score: '5 : 1',
+        goals: { home: 'Быков Сергей - 2, Утешев Марат - 2, Кривчиков Илья', away: 'Зорин Н' },
+        assists: { home: 'Быков Сергей - 3, Мазенков Ярослав, Орлов Константин', away: 'Кучин В' },
+        yellowCards: { home: 'Утешев Марат', away: '—' },
+        redCards: { home: '—', away: '—' }
+      },
+      {
+        id: 'm7',
+        dateTime: '2 Тур · 18.10.2026 20:50',
+        homeName: 'Наполи',
+        homeLogo: 'napoli.png',
+        awayName: 'JUNGLE',
+        awayLogo: 'jungle.png',
+        score: '4 : 7',
+        goals: { home: 'Абрамов Никита - 3, Ферзилов Заур', away: 'Шихалиев Р - 4, Трунов П - 2, Эмиров М' },
+        assists: { home: 'Ферзилов Заур, Борисов Артем', away: 'Трунов П - 3' },
+        yellowCards: { home: 'Орлов Константин', away: '—' },
+        redCards: { home: 'Косарыгин Михаил', away: '—' }
+      },
+      {
+        id: 'm8',
+        dateTime: 'Тур 1 · 11.10.2026 20:50',
+        homeName: 'Наполи',
+        homeLogo: 'napoli.png',
+        awayName: 'Дружба',
+        awayLogo: 'druzhba.png',
+        score: '7 : 4',
+        goals: { home: 'Абрамов Никита - 2, Орлов Константин - 2, Салов Николай, Васильев Михаил, Скареднов Г(А)', away: 'Клепиков К - 4' },
+        assists: { home: 'Ферзилов Заур - 2, Абрамов Никита, Кривчиков Илья, Орлов Константин ', away: 'Галкин Н, Скареднов Г, Глухов В' },
+        yellowCards: { home: 'Салов Николай', away: 'Глухов В' },
+        redCards: { home: 'Парасидин Сергей', away: 'Глухов В' }
+      }
+    ];
+
+    const standingsData = [
+      { rank: 1, name: 'ПРОГРЕСС', isNapoli: false, played: 8, w: 7, d: 1, l: 0, gf: 48, ga: 19, diff: 29, pts: 22 },
+      { rank: 2, name: 'JUNGLE', isNapoli: false, played: 8, w: 7, d: 0, l: 1, gf: 45, ga: 25, diff: 20, pts: 21 },
+      { rank: 3, name: 'ЛЕГЕНДА', isNapoli: false, played: 8, w: 6, d: 1, l: 1, gf: 57, ga: 38, diff: 19, pts: 19 },
+      { rank: 4, name: 'ХИМИК', isNapoli: false, played: 8, w: 6, d: 0, l: 2, gf: 34, ga: 33, diff: 1, pts: 18 },
+      { rank: 5, name: 'НАПОЛИ', isNapoli: true, played: 8, w: 5, d: 1, l: 2, gf: 49, ga: 35, diff: 14, pts: 16 },
+      { rank: 6, name: 'ФОС', isNapoli: false, played: 7, w: 5, d: 1, l: 1, gf: 33, ga: 25, diff: 8, pts: 16 },
+      { rank: 7, name: 'НОВОТУЛКА', isNapoli: false, played: 8, w: 5, d: 0, l: 3, gf: 42, ga: 33, diff: 9, pts: 15 },
+      { rank: 8, name: 'АДРЕНАЛИН', isNapoli: false, played: 9, w: 4, d: 2, l: 3, gf: 30, ga: 27, diff: 3, pts: 14 },
+      { rank: 9, name: 'CLYON', isNapoli: false, played: 8, w: 3, d: 2, l: 3, gf: 28, ga: 26, diff: 2, pts: 11 },
+      { rank: 10, name: 'РОЗМАРИН', isNapoli: false, played: 8, w: 3, d: 0, l: 5, gf: 33, ga: 34, diff: -1, pts: 9 },
+      { rank: 11, name: 'ДРАЙВ', isNapoli: false, played: 8, w: 2, d: 0, l: 6, gf: 32, ga: 50, diff: -18, pts: 6 },
+      { rank: 12, name: 'НУАР', isNapoli: false, played: 8, w: 2, d: 0, l: 6, gf: 31, ga: 37, diff: -6, pts: 6 },
+      { rank: 13, name: 'ДРУЖБА', isNapoli: false, played: 8, w: 2, d: 0, l: 6, gf: 34, ga: 37, diff: -3, pts: 6 },
+      { rank: 14, name: 'ЦЕЛИНСТРОЙ', isNapoli: false, played: 8, w: 1, d: 1, l: 6, gf: 31, ga: 48, diff: -17, pts: 4 },
+      { rank: 15, name: 'ПОВОЛЖЬЕ', isNapoli: false, played: 8, w: 1, d: 0, l: 7, gf: 23, ga: 55, diff: -32, pts: 3 },
+      { rank: 16, name: 'ФОРТУНА', isNapoli: false, played: 8, w: 0, d: 1, l: 7, gf: 25, ga: 52, diff: -27, pts: 1 }
+    ];
+
+    const pastListEl = document.getElementById('past-list');
+    const statsBoxEl = document.getElementById('match-stats-box');
+    const statsTitleEl = document.getElementById('stats-title');
+    const protocolGridEl = document.getElementById('protocol-grid');
+    const statsCloseEl = document.getElementById('stats-close');
+
+    function getScoreOutcomeClass(match) {
+      const parts = String(match.score).split(':').map((n) => parseInt(n.trim(), 10));
+      if (parts.length !== 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) {
+        return '';
+      }
+      const [homeGoals, awayGoals] = parts;
+      if (homeGoals === awayGoals) {
+        return 'draw';
+      }
+      const napoliIsHome = match.homeName.toLowerCase().includes('наполи');
+      const napoliWon = napoliIsHome ? homeGoals > awayGoals : awayGoals > homeGoals;
+      return napoliWon ? '' : 'loss';
+    }
+
+    function formatTeamField(field) {
+      if (field && typeof field === 'object') {
+        return {
+          home: field.home || '—',
+          away: field.away || '—'
+        };
+      }
+      return {
+        home: field || '—',
+        away: '—'
+      };
+    }
+
+    function renderMatchStats(match) {
+      statsTitleEl.textContent = `${match.homeName} ${match.score} ${match.awayName} (${match.dateTime})`;
+
+      const categories = [
+        { label: 'Голы', data: formatTeamField(match.goals) },
+        { label: 'Голевые передачи', data: formatTeamField(match.assists) },
+        { label: 'Жёлтые карточки', data: formatTeamField(match.yellowCards) },
+        { label: 'Красные карточки', data: formatTeamField(match.redCards) }
+      ];
+
+      protocolGridEl.innerHTML = categories.map((cat) => `
+        <div class="protocol-item">
+          <div class="protocol-label">${cat.label}</div>
+          <div class="protocol-team-line"><strong>${match.homeName}:</strong> ${cat.data.home}</div>
+          <div class="protocol-team-line"><strong>${match.awayName}:</strong> ${cat.data.away}</div>
+        </div>
+      `).join('');
+
+      statsBoxEl.classList.add('open');
+      statsBoxEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    pastMatches.forEach((match) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'past-card';
+      card.dataset.matchId = match.id;
+      card.title = 'Нажмите, чтобы открыть протокол матча';
+      const outcomeClass = getScoreOutcomeClass(match);
+      card.innerHTML = `
+        <div class="past-left">
+          <div class="past-logos">
+            <img src="${match.homeLogo}" alt="${match.homeName}" class="past-logo">
+            <img src="${match.awayLogo}" alt="${match.awayName}" class="past-logo">
+          </div>
+          <div>
+            <div class="past-meta-teams">${match.homeName} : ${match.awayName}</div>
+            <div class="past-meta-date">${match.dateTime}</div>
+          </div>
+        </div>
+        <span class="score-pill ${outcomeClass}">${match.score}</span>
+      `;
+
+      card.addEventListener('click', () => {
+        const alreadySelected = card.classList.contains('selected');
+        document.querySelectorAll('.past-card').forEach((c) => c.classList.remove('selected'));
+
+        if (alreadySelected) {
+          statsBoxEl.classList.remove('open');
+        } else {
+          card.classList.add('selected');
+          renderMatchStats(match);
+        }
+      });
+
+      pastListEl.appendChild(card);
+    });
+
+    statsCloseEl.addEventListener('click', () => {
+      statsBoxEl.classList.remove('open');
+      document.querySelectorAll('.past-card').forEach((c) => c.classList.remove('selected'));
+    });
+
+    const standingsBodyEl = document.getElementById('standings-body');
+
+    standingsBodyEl.innerHTML = standingsData.map((t) => `
+      <tr class="${t.isNapoli ? 'napoli-row' : ''}">
+        <td>${t.rank}</td>
+        <td class="col-team">${t.name}</td>
+        <td>${t.played}</td>
+        <td>${t.w}</td>
+        <td>${t.d}</td>
+        <td>${t.l}</td>
+        <td>${t.gf}</td>
+        <td>${t.ga}</td>
+        <td>${t.diff}</td>
+        <td class="col-pts">${t.pts}</td>
+      </tr>
+    `).join('');
+
+    const matchStatusAreaEl = document.getElementById('match-status-area');
+    const countdownEl = document.getElementById('countdown');
+    const countdownLabelEl = document.getElementById('countdown-label');
+    const matchLiveStatusEl = document.getElementById('match-live-status');
+
+    const startTime = new Date(matchStatusAreaEl.dataset.matchDate).getTime();
+    const durationMs = Number(matchStatusAreaEl.dataset.durationMinutes || 60) * 60 * 1000;
+    const endTime = startTime + durationMs;
+
+    const daysEl = document.getElementById('cd-days');
+    const hoursEl = document.getElementById('cd-hours');
+    const minutesEl = document.getElementById('cd-minutes');
+    const secondsEl = document.getElementById('cd-seconds');
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+
+      if (now < startTime) {
+        const diff = startTime - now;
+        const totalSec = Math.floor(diff / 1000);
+
+        countdownLabelEl.style.display = '';
+        countdownEl.style.display = '';
+        matchLiveStatusEl.style.display = 'none';
+
+        daysEl.textContent = pad2(Math.floor(totalSec / 86400));
+        hoursEl.textContent = pad2(Math.floor((totalSec % 86400) / 3600));
+        minutesEl.textContent = pad2(Math.floor((totalSec % 3600) / 60));
+        secondsEl.textContent = pad2(totalSec % 60);
+      } else if (now >= startTime && now < endTime) {
+        countdownLabelEl.style.display = 'none';
+        countdownEl.style.display = 'none';
+        matchLiveStatusEl.style.display = '';
+        matchLiveStatusEl.classList.remove('finished');
+        matchLiveStatusEl.textContent = 'Матч начался';
+      } else {
+        countdownLabelEl.style.display = 'none';
+        countdownEl.style.display = 'none';
+        matchLiveStatusEl.style.display = '';
+        matchLiveStatusEl.classList.add('finished');
+        matchLiveStatusEl.textContent = 'Матч закончен';
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Именинники (за 3 дня до даты и в сам день рождения, сортировка по ближайшей дате)
+    (function () {
+      const players = [
+        {
+          name: 'Николай Салов',
+          birthDate: '13.12.1997',
+          photo: 'salovpng.png',
+          profileUrl: 'salov.html'
+        },
+        {
+          name: 'Артем Борисов',
+          birthDate: '20.10.1997',
+          photo: 'borisov (2).png',
+          profileUrl: 'borisov.html'
+        }
+      ];
+
+      const sectionEl = document.getElementById('birthdays-section');
+      const listEl = document.getElementById('birthdays-list');
+      if (!sectionEl || !listEl) return;
+
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const msPerDay = 24 * 60 * 60 * 1000;
+
+      const monthsGenitive = [
+        'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+        'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+      ];
+
+      const matched = [];
+
+      players.forEach(function (player) {
+        const m = String(player.birthDate || '').trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+        if (!m) return;
+
+        const day = parseInt(m[1], 10);
+        const month = parseInt(m[2], 10) - 1;
+
+        const bdayThisYear = new Date(now.getFullYear(), month, day);
+        const diffDays = Math.round((bdayThisYear - todayStart) / msPerDay);
+
+        if (diffDays >= 0 && diffDays <= 3) {
+          matched.push({
+            name: player.name,
+            photo: player.photo || '',
+            profileUrl: player.profileUrl || '#',
+            diffDays: diffDays,
+            dateLabel: `${day} ${monthsGenitive[month]}`
+          });
+        }
+      });
+
+      if (matched.length === 0) {
+        sectionEl.style.display = 'none';
+        return;
+      }
+
+      matched.sort(function (a, b) {
+        return a.diffDays - b.diffDays;
+      });
+
+      listEl.innerHTML = matched.map(function (item) {
+        const photoHtml = item.photo
+          ? `<img src="${item.photo}" alt="${item.name}" class="birthday-photo">`
+          : '';
+
+        return `
+          <a href="${item.profileUrl}" class="birthday-card ${item.diffDays === 0 ? 'is-today' : ''}">
+            <div class="birthday-info">
+              <div class="birthday-player">${item.name} — ${item.dateLabel}</div>
+            </div>
+            ${photoHtml}
+          </a>
+        `;
+      }).join('');
+
+      sectionEl.style.display = 'block';
+    })();
+
+   // Кнопка «Билеты» в навигации + свой аудиофайл
+    (function () {
+      const openBtn = document.getElementById('tickets-open-btn');
+      const closeBtn = document.getElementById('tickets-close-btn');
+      const overlay = document.getElementById('tickets-overlay');
+      if (!openBtn || !closeBtn || !overlay) return;
+
+      const TICKETS_SOUND_SRC = 'TICKETS_SOUND_SRC.mp3'; // замени на имя своего файла (например, .mp3, .wav, .ogg)
+      const ticketsAudio = new Audio(TICKETS_SOUND_SRC);
+      ticketsAudio.preload = 'auto';
+      ticketsAudio.volume = 0.85;
+
+      function stopTicketsSound() {
+        ticketsAudio.pause();
+        ticketsAudio.currentTime = 0;
+      }
+
+      function playTicketsSound() {
+        stopTicketsSound();
+        ticketsAudio.play().catch(function () {
+          // Если браузер заблокирует автовоспроизведение или файл не найден
+        });
+      }
+
+      function openTicketsModal() {
+        document.body.style.overflow = 'hidden';
+        overlay.classList.add('is-open');
+        playTicketsSound();
+      }
+
+      function closeTicketsModal() {
+        stopTicketsSound();
+        overlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      openBtn.addEventListener('click', openTicketsModal);
+      closeBtn.addEventListener('click', closeTicketsModal);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeTicketsModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeTicketsModal();
+        }
+      });
+    })();
+
+    // Падающий снег при заходе на сайт
+    (function () {
+      const layer = document.getElementById('snow-layer');
+      if (!layer) return;
+
+      const isMobile = window.innerWidth < 600;
+      const count = isMobile ? 28 : 55;
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+
+        const size = (Math.random() * 4 + 2).toFixed(1);
+        const left = (Math.random() * 100).toFixed(2);
+        const duration = (Math.random() * 7 + 6).toFixed(2);
+        const delay = (-Math.random() * 10).toFixed(2);
+        const opacity = (Math.random() * 0.5 + 0.35).toFixed(2);
+        const drift = ((Math.random() - 0.5) * 80).toFixed(0) + 'px';
+
+        flake.style.width = size + 'px';
+        flake.style.height = size + 'px';
+        flake.style.left = left + 'vw';
+        flake.style.opacity = opacity;
+        flake.style.setProperty('--drift', drift);
+        flake.style.animationDuration = duration + 's';
+        flake.style.animationDelay = delay + 's';
+
+        layer.appendChild(flake);
+      }
+    })();
+
+    // Модальное окно проверки литража
+    (function () {
+      const modal = document.getElementById('beer-modal');
+      const input = document.getElementById('beer-input');
+      const btn = document.getElementById('beer-btn');
+      const result = document.getElementById('beer-result');
+      const enterBtn = document.getElementById('beer-enter');
+
+      if (!sessionStorage.getItem('napoli_beer_checked')) {
+        modal.style.display = 'flex';
+      }
+
+      function checkLiters() {
+        const raw = input.value.trim();
+        const liters = parseFloat(raw);
+
+        if (raw === '' || isNaN(liters) || liters < 0) {
+          result.style.color = '#facc15';
+          result.textContent = 'Введи нормальное число литров (от 0 и выше).';
+          enterBtn.style.display = 'none';
+          return;
+        }
+
+        if (liters < 20) {
+          result.style.color = '#f87171';
+          result.textContent = 'Это максимально несерьёзно. Быстро посмотри инфу, которая тебе нужна и сваливай отсюда.';
+        } else if (liters >= 20 && liters <= 49) {
+          result.style.color = '#facc15';
+          result.textContent = 'Удовлетворительно, но нужно увеличивать объём, чтобы соответствовать команде';
+        } else {
+          result.style.color = '#4ade80';
+          result.textContent = 'Добро пожаловать! С таким литражом, ты станешь самым лучшим игроком!';
+        }
+
+        enterBtn.style.display = 'block';
+      }
+
+      btn.addEventListener('click', checkLiters);
+
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') checkLiters();
+      });
+
+      enterBtn.addEventListener('click', function () {
+        sessionStorage.setItem('napoli_beer_checked', 'true');
+        modal.style.display = 'none';
+      });
+    })();
+
+    // Кнопка возврата наверх
+    (function () {
+      const btn = document.getElementById('scroll-top-btn');
+      if (!btn) return;
+
+      function toggleScrollTopBtn() {
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const docHeight = Math.max(
+          document.documentElement.scrollHeight,
+          document.body.scrollHeight
+        );
+        const winHeight = window.innerHeight;
+
+        const reachedBottom = scrollTop + winHeight >= docHeight - 20;
+
+        if (reachedBottom && docHeight > winHeight) {
+          btn.classList.add('is-visible');
+        } else {
+          btn.classList.remove('is-visible');
+        }
+      }
+
+      window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+      window.addEventListener('resize', toggleScrollTopBtn, { passive: true });
+      toggleScrollTopBtn();
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

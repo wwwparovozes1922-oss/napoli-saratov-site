@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ФК Наполи — Состав</title>
+  <style>
+    :root {
+      --bg: #0f211c;
+      --card: #18342d;
+      --card-soft: #1e4138;
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.72);
+      --green: #22c55e;
+      --green-bright: #4ade80;
+      --white-stripe: rgba(255, 255, 255, 0.22);
+      --green-dark: #1b3b34;
+      --green-darker: #142d27;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(155deg, var(--green-darker) 0%, var(--bg) 55%, #0a1713 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .scroll-stripes {
+      position: fixed;
+      top: -40px;
+      right: 22px;
+      bottom: -40px;
+      display: flex;
+      align-items: stretch;
+      gap: 2cm;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scroll-stripe {
+      width: 6px;
+      background: var(--white-stripe);
+      transform: skewX(-24deg);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, var(--green-darker) 0%, var(--green-dark) 60%, #1f473e 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .header-stripes {
+      position: absolute;
+      top: -24px;
+      right: 16px;
+      bottom: -24px;
+      display: flex;
+      align-items: stretch;
+      gap: 2cm;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header-stripe {
+      width: 6px;
+      background: var(--white-stripe);
+      transform: skewX(-24deg);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-row,
+    header nav {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-emblem {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    }
+
+    .emblem-santa {
+      position: relative;
+      display: inline-block;
+    }
+
+    .emblem-santa::after {
+      content: '';
+      position: absolute;
+      top: -43px;
+      left: -70px;
+      width: 58px;
+      height: 44px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70"><path d="M15 45 C15 25, 45 5, 75 8 C85 9, 88 18, 82 25 C75 30, 80 40, 78 45 Z" fill="%23e03131"/><path d="M68 40 C62 30, 50 25, 45 15 C45 5, 70 8, 75 14" fill="%23b91c1c"/><circle cx="82" cy="27" r="8" fill="%23ffffff"/><path d="M10 40 C10 37, 76 37, 76 40 C76 50, 10 50, 10 40 Z" fill="%23ffffff"/><ellipse cx="15" cy="45" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="25" cy="46" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="35" cy="46" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="45" cy="46" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="55" cy="46" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="65" cy="45" rx="7" ry="5" fill="%23ffffff"/><ellipse cx="73" cy="44" rx="6" ry="4" fill="%23ffffff"/></svg>') no-repeat center;
+      background-size: contain;
+      pointer-events: none;
+      z-index: 5;
+      transform: rotate(5deg);
+    }
+
+    .title {
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .sub {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    nav a,
+    nav button.nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav button.nav-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    nav a.active {
+      background: var(--green);
+      color: #081711;
+    }
+
+    .position-title {
+      font-size: 1.15rem;
+      color: var(--text);
+      font-weight: 800;
+      margin: 22px 0 12px 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .poster-link {
+      text-decoration: none;
+      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .poster-link:hover {
+      transform: translateY(-4px);
+      border-color: rgba(74, 222, 128, 0.55);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(145deg, #122822 0%, var(--green-dark) 55%, #16332c 100%);
+    }
+
+    .poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10, 23, 19, 0.88) 0%,
+        rgba(10, 23, 19, 0.32) 40%,
+        rgba(10, 23, 19, 0) 70%
+      );
+      pointer-events: none;
+    }
+
+    .poster-info {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      z-index: 2;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.05;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .poster-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+
+    .poster-num {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    @media (max-width: 560px) {
+      .header-emblem {
+        width: 48px;
+        height: 48px;
+      }
+      .scroll-stripes {
+        right: 8px;
+        gap: 1.1cm;
+      }
+    }
+
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -16px;
+      border-radius: 50%;
+      background: #ffffff;
+      pointer-events: none;
+      animation-name: snow-fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snow-fall {
+      0% {
+        transform: translate3d(0, -12px, 0);
+      }
+      100% {
+        transform: translate3d(var(--drift, 24px), 105vh, 0);
+      }
+    }
+
+    .holiday-garland {
+      position: relative;
+      height: 28px;
+      margin: 4px 0 12px;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: flex-start;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .holiday-garland::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 1%;
+      right: 1%;
+      height: 12px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 0 0 50% 50%;
+    }
+
+    .holiday-garland span {
+      position: relative;
+      top: 12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 45% 45%;
+      animation: garland-blink 1.8s ease-in-out infinite alternate;
+    }
+
+    .holiday-garland span::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 2px;
+      width: 6px;
+      height: 4px;
+      background: #2b332f;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .holiday-garland span:nth-child(odd) {
+      top: 15px;
+    }
+
+    .holiday-garland span:nth-child(4n+1) {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation-delay: 0s;
+    }
+
+    .holiday-garland span:nth-child(4n+2) {
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff;
+      animation-delay: 0.4s;
+    }
+
+    .holiday-garland span:nth-child(4n+3) {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+      animation-delay: 0.8s;
+    }
+
+    .holiday-garland span:nth-child(4n) {
+      background: #facc15;
+      box-shadow: 0 0 10px #facc15;
+      animation-delay: 1.2s;
+    }
+
+    @keyframes garland-blink {
+      0% {
+        opacity: 0.45;
+        filter: brightness(0.8);
+      }
+      100% {
+        opacity: 1;
+        filter: brightness(1.35);
+      }
+    }
+
+    /* Полноэкранная плашка Билеты */
+    .tickets-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 35%, rgba(28, 66, 56, 0.95) 0%, rgba(10, 22, 18, 0.98) 78%);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .tickets-overlay.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .tickets-modal {
+      width: 100%;
+      max-width: 640px;
+      background: linear-gradient(150deg, rgba(27, 59, 52, 0.96) 0%, rgba(17, 36, 30, 0.98) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 20px;
+      padding: 34px 28px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(74, 222, 128, 0.16);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.25s ease;
+    }
+
+    .tickets-overlay.is-open .tickets-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .tickets-heading {
+      font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--green-bright);
+    }
+
+    .tickets-text {
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(9, 20, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: clamp(1.02rem, 2.3vw, 1.16rem);
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .tickets-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .tickets-close-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 26px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #22c55e;
+      color: #081711;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.32);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .tickets-close-btn:hover {
+      background: var(--green-bright);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 560px) {
+      .tickets-modal {
+        padding: 26px 18px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+  <div class="scroll-stripes" aria-hidden="true">
+    <span class="scroll-stripe"></span>
+    <span class="scroll-stripe"></span>
+    <span class="scroll-stripe"></span>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="header-stripes" aria-hidden="true">
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+        <span class="header-stripe"></span>
+      </div>
+
+      <div class="brand-row">
+        <img src="napoli.png" alt="Эмблема ФК Наполи" class="header-emblem">
+        <div class="emblem-santa"></div>
+        <div>
+          <div class="title">ФК НАПОЛИ САРАТОВ</div>
+          <div class="sub">Est. 2020 • Официальный клубный сайт</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="roster.html" class="active">Состав</a>
+        <a href="achievements.html">Достижения</a>
+        <button type="button" class="nav-btn" id="tickets-open-btn">Билеты</button>
+      </nav>
+    </header>
+
+    <div class="holiday-garland" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="position-title">Вратари</div>
+    <div class="roster-grid">
+
+      <a href="borisov.html" class="poster-link">
+        <div class="poster">
+          <img src="borisov (2).png" alt="Борисов Артём">
+          <div class="poster-info">
+            <div class="poster-name">АРТЕМ БОРИСОВ</div>
+            <div class="poster-num">№ 20</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="tsoy.html" class="poster-link">
+        <div class="poster">
+          <img src="tsoy.png" alt="Цой АЛЕКСАНДР">
+          <div class="poster-info">
+            <div class="poster-name">АЛЕКСАНДР ЦОЙ</div>
+            <div class="poster-num">№ 1</div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="position-title">Полузащитники</div>
+    <div class="roster-grid">
+
+      <a href="salov.html" class="poster-link">
+        <div class="poster">
+          <img src="salovpng.png" alt="Николай Салов">
+          <div class="poster-info">
+            <div class="poster-name">НИКОЛАЙ САЛОВ</div>
+            <div class="poster-num">№ 77</div>
+          </div>
+        </div>
+      </a>
+
+      <a href="lemekhov.html" class="poster-link">
+        <div class="poster">
+          <img src="lemehov.png" alt="Максим Лемехов">
+          <div class="poster-info">
+            <div class="poster-name">МАКСИМ ЛЕМЕХОВ</div>
+            <div class="poster-num">№ 23</div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Полноэкранная плашка «Билеты» -->
+  <div class="tickets-overlay" id="tickets-overlay" role="dialog" aria-modal="true" aria-labelledby="tickets-heading">
+    <div class="tickets-modal">
+      <h2 class="tickets-heading" id="tickets-heading">БИЛЕТЫ</h2>
+      <p class="tickets-text">
+        Чё угораешь? Какие ёп билеты??? У нас нет ни ресурсов, ни спонсора, ни игровых кондиций. Забудь вообще. Это сделано чисто чичи-гага половить.
+      </p>
+      <div class="tickets-actions">
+        <button type="button" class="tickets-close-btn" id="tickets-close-btn">Понял, ушёл пить пиво</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const layer = document.getElementById('snow-layer');
+      if (!layer) return;
+
+      const count = window.innerWidth < 600 ? 28 : 55;
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+
+        const size = (Math.random() * 4 + 2.5).toFixed(1);
+        const left = (Math.random() * 100).toFixed(2);
+        const duration = (Math.random() * 7 + 6).toFixed(1);
+        const delay = -(Math.random() * 10).toFixed(1);
+        const drift = ((Math.random() - 0.5) * 80).toFixed(0) + 'px';
+        const opacity = (Math.random() * 0.55 + 0.35).toFixed(2);
+
+        flake.style.width = size + 'px';
+        flake.style.height = size + 'px';
+        flake.style.left = left + '%';
+        flake.style.opacity = opacity;
+        flake.style.setProperty('--drift', drift);
+        flake.style.animationDuration = duration + 's';
+        flake.style.animationDelay = delay + 's';
+
+        layer.appendChild(flake);
+      }
+    })();
+
+    // Кнопка «Билеты» в навигации + свой аудиофайл
+    (function () {
+      const openBtn = document.getElementById('tickets-open-btn');
+      const closeBtn = document.getElementById('tickets-close-btn');
+      const overlay = document.getElementById('tickets-overlay');
+      if (!openBtn || !closeBtn || !overlay) return;
+
+      const TICKETS_SOUND_SRC = 'TICKETS_SOUND_SRC.mp3'; // замени на точное имя своего файла
+      const ticketsAudio = new Audio(TICKETS_SOUND_SRC);
+      ticketsAudio.preload = 'auto';
+      ticketsAudio.volume = 0.85;
+
+      function stopTicketsSound() {
+        ticketsAudio.pause();
+        ticketsAudio.currentTime = 0;
+      }
+
+      function playTicketsSound() {
+        stopTicketsSound();
+        ticketsAudio.play().catch(function () {});
+      }
+
+      function openTicketsModal() {
+        document.body.style.overflow = 'hidden';
+        overlay.classList.add('is-open');
+        playTicketsSound();
+      }
+
+      function closeTicketsModal() {
+        stopTicketsSound();
+        overlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      openBtn.addEventListener('click', openTicketsModal);
+      closeBtn.addEventListener('click', closeTicketsModal);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeTicketsModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeTicketsModal();
+        }
+      });
+    })();
+  </script>
+
+  <!-- Кнопка возврата наверх при прокрутке до низа -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Наверх" title="Наверх">
+    ↑
+  </button>
+
+  <style>
+    .scroll-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, #1b3b34 0%, #142d27 100%);
+      color: #ffffff;
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+      z-index: 9998;
+    }
+
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      background: #22c55e;
+      color: #081711;
+      border-color: #4ade80;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 560px) {
+      .scroll-top-btn {
+        right: 14px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('scroll-top-btn');
+      if (!btn) return;
+
+      function toggleScrollTopBtn() {
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const docHeight = Math.max(
+          document.documentElement.scrollHeight,
+          document.body.scrollHeight
+        );
+        const winHeight = window.innerHeight;
+
+        const reachedBottom = scrollTop + winHeight >= docHeight - 20;
+
+        if (reachedBottom && docHeight > winHeight) {
+          btn.classList.add('is-visible');
+        } else {
+          btn.classList.remove('is-visible');
+        }
+      }
+
+      window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+      window.addEventListener('resize', toggleScrollTopBtn, { passive: true });
+      toggleScrollTopBtn();
+
+      btn.addEventListener('click', function () {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

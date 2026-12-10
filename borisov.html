@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Артём Борисов — Профиль</title>
+  <style>
+    :root {
+      --bg: #11241e;
+      --card: #172e27;
+      --card-border: rgba(255, 255, 255, 0.12);
+      --box-bg: #11231d;
+      --text: #f1f5f9;
+      --text-gray: #94a3b8;
+      --green: #4ade80;
+      --green-dark: #1b3b34;
+      --green-darker: #142d27;
+      --green-light: #dcfce7;
+      --white-stripe: rgba(255, 255, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Тёмно-зелёный клубный баннер игрока */
+    .hero {
+      position: relative;
+      background: linear-gradient(120deg, var(--green-darker) 0%, var(--green-dark) 55%, #1f473e 100%);
+      color: #ffffff;
+      padding: 24px 20px 0;
+      min-height: 360px;
+      overflow: hidden;
+    }
+
+    /* Белые наклонные линии справа */
+    .hero-stripes {
+      position: absolute;
+      top: -24px;
+      right: 4%;
+      bottom: -24px;
+      display: flex;
+      align-items: stretch;
+      gap: 2cm;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-stripe {
+      width: 6px;
+      background: var(--white-stripe);
+      transform: skewX(-24deg);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Эмблема клуба на фоне тёмно-зелёного баннера */
+    .hero-emblem {
+      position: absolute;
+      right: 30%;
+      top: 52%;
+      transform: translateY(-50%) rotate(-10deg);
+      width: clamp(220px, 34vw, 420px);
+      height: auto;
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+      opacity: 0.92;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-link:hover {
+      opacity: 1;
+      transform: translateX(-3px);
+    }
+
+    .back-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: end;
+    }
+
+    .hero-left {
+      padding-bottom: 34px;
+      max-width: 640px;
+    }
+
+    .player-name-big {
+      font-size: clamp(2.3rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 0.96;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .role-row {
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+      margin-top: 20px;
+      text-transform: uppercase;
+    }
+
+    .role-pos {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .role-num {
+      font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+      font-weight: 800;
+    }
+
+    .bio-row {
+      margin-top: 26px;
+    }
+
+    .bio-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 5px;
+    }
+
+    .bio-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* Позиция и масштаб игрока */
+    .hero-right {
+      position: absolute;
+      right: 9%;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .hero-photo {
+      width: auto;
+      max-width: 420px;
+      max-height: 360px;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      transform: translateY(4px) scale(1.18);
+      transform-origin: bottom center;
+      mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(ellipse 78% 90% at 56% 50%, #000 64%, transparent 100%);
+      mask-image: radial-gradient(ellipse 78% 90% at 56% 50%, #000 64%, transparent 100%);
+    }
+
+    /* Нижняя часть с биографией, хайлайтами и статистикой на заданном тёмном фоне */
+    .content {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .stat-title {
+      color: var(--green);
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .bio-text {
+      color: var(--text);
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .bio-text p + p {
+      margin-top: 10px;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b1713;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--box-bg);
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-val {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-gray);
+      margin-top: 4px;
+    }
+
+    /* Полноэкранная праздничная плашка ко дню рождения */
+    .bday-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 35%, rgba(28, 66, 56, 0.94) 0%, rgba(10, 22, 18, 0.97) 75%);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .bday-overlay.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .bday-fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10001;
+    }
+
+    .bday-modal {
+      position: relative;
+      z-index: 10002;
+      width: 100%;
+      max-width: 640px;
+      background: linear-gradient(150deg, rgba(27, 59, 52, 0.96) 0%, rgba(17, 36, 30, 0.98) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 20px;
+      padding: 34px 28px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(74, 222, 128, 0.16);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s ease;
+    }
+
+    .bday-overlay.is-open .bday-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .bday-heading {
+      font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .bday-player-name {
+      margin-top: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .bday-wish {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(9, 20, 16, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--green-light);
+      font-size: clamp(0.98rem, 2.2vw, 1.1rem);
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    .bday-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bday-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 26px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #22c55e;
+      color: #081711;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.32);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .bday-btn:hover {
+      background: var(--green);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        min-height: auto;
+        padding-bottom: 16px;
+      }
+      .hero-stripes {
+        right: 2%;
+        gap: 1.1cm;
+      }
+      .hero-left {
+        padding-bottom: 14px;
+      }
+      .hero-right {
+        position: static;
+        justify-content: center;
+        margin-top: 6px;
+      }
+      .hero-photo {
+        max-width: 280px;
+        max-height: 270px;
+        transform: translateY(0) scale(1.08);
+      }
+      .hero-emblem {
+        right: 5%;
+        top: 60%;
+        width: clamp(180px, 50vw, 260px);
+      }
+      .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bday-modal {
+        padding: 26px 18px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-stripes" aria-hidden="true">
+      <span class="hero-stripe"></span>
+      <span class="hero-stripe"></span>
+      <span class="hero-stripe"></span>
+    </div>
+
+    <img src="napoli.png" alt="" class="hero-emblem" aria-hidden="true">
+
+    <div class="hero-inner">
+      <a href="roster.html" class="back-link">
+        <span class="back-circle">←</span>
+        <span>Ко всем игрокам</span>
+      </a>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1 class="player-name-big" id="player-full-name">АРТЕМ<br>БОРИСОВ</h1>
+
+          <div class="role-row">
+            <div class="role-pos">ВРАТАРЬ</div>
+            <div class="role-num">№20</div>
+          </div>
+
+          <div class="bio-row">
+            <div>
+              <div class="bio-label">Дата рождения</div>
+              <div class="bio-val" id="player-birthdate">20.10.1997</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="borisov (2).png" alt="Артем Борисов" class="hero-photo">
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="card">
+      <div class="stat-title">Биография</div>
+      <div class="bio-text">
+        <p>Настоящий супергерой! Кроме защиты ворот команды, успевает совмещать спасение мира. По словам одноклубников, может совмещать ночную деятельность по спасению мира от зла в виде алкогольных напитков (напитки часто побеждают) с утренними матчами команды Редко пропускает мячи, так как ворота постоянно запаутинены. Также часто бывает замечен в постройке подземных путей. Имеет безграничное количество прозвищ, что рядом с ним, Билли Милиган просто молча держит его балон Ординарного.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stat-title">Лучшие хайлайты</div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline>
+          <source src="borisov-highlights.mp4" type="video/mp4">
+          Ваш браузер не поддерживает воспроизведение видео.
+        </video>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stat-title">Статистика за клуб</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-val">94</div><div class="stat-lbl">Матчи</div></div>
+        <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">Голы</div></div>
+        <div class="stat-box"><div class="stat-val">14</div><div class="stat-lbl">Пасы</div></div>
+        <div class="stat-box"><div class="stat-val">17</div><div class="stat-lbl">Гол + Пас</div></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Полноэкранный поздравительный оверлей (только в день рождения) -->
+  <div class="bday-overlay" id="bday-overlay" role="dialog" aria-modal="true" aria-labelledby="bday-heading">
+    <canvas class="bday-fx-canvas" id="bday-fx-canvas" aria-hidden="true"></canvas>
+    <div class="bday-modal">
+      <h2 class="bday-heading" id="bday-heading">С днём рождения!</h2>
+      <div class="bday-player-name" id="bday-player-name">АРТЕМ БОРИСОВ</div>
+      <p class="bday-wish">
+        От лица «ФК НАПОЛИ САРАТОВ» желаем счастья, здоровья, исполнения всех желаний, покидать футбольное поле без травм и с положительным результатом.
+      </p>
+      <div class="bday-actions">
+        <button type="button" class="bday-btn" id="bday-close-btn">Продолжить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const birthEl = document.getElementById('player-birthdate');
+      const overlay = document.getElementById('bday-overlay');
+      const closeBtn = document.getElementById('bday-close-btn');
+      const fxCanvas = document.getElementById('bday-fx-canvas');
+      const nameEl = document.getElementById('player-full-name');
+      const modalNameEl = document.getElementById('bday-player-name');
+
+      if (!birthEl || !overlay || !closeBtn || !fxCanvas) return;
+
+      const match = birthEl.textContent.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+      if (!match) return;
+
+      const birthDay = parseInt(match[1], 10);
+      const birthMonth = parseInt(match[2], 10) - 1;
+      const now = new Date();
+
+      // Плашка, поздравление, салют и хлопушки запускаются только в сам день рождения (20 октября)
+      const isTodayBirthday = now.getDate() === birthDay && now.getMonth() === birthMonth;
+      if (!isTodayBirthday) return;
+
+      if (nameEl && modalNameEl) {
+        modalNameEl.textContent = nameEl.textContent.replace(/\s+/g, ' ').trim();
+      }
+
+      const ctx = fxCanvas.getContext('2d');
+      const colors = ['#4ade80', '#22c55e', '#facc15', '#38bdf8', '#f472b6', '#ffffff', '#fb923c'];
+      const particles = [];
+      const DURATION_MS = 5000;
+
+      let width = 0;
+      let height = 0;
+      let animId = null;
+      let burstTimer = null;
+      let stopTimer = null;
+      let canSpawnMore = false;
+
+      function resizeFx() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        fxCanvas.width = Math.floor(width * dpr);
+        fxCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnFireworkBurst(cx, cy) {
+        if (!canSpawnMore) return;
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+          const speed = 2.2 + Math.random() * 5.2;
+          particles.push({
+            kind: 'spark',
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            gravity: 0.085,
+            drag: 0.985,
+            r: 2 + Math.random() * 2.4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.01
+          });
+        }
+      }
+
+      function spawnPopperVolley() {
+        if (!canSpawnMore) return;
+        const origins = [
+          { x: width * 0.08, y: height * 0.92, baseAngle: -Math.PI * 0.34 },
+          { x: width * 0.92, y: height * 0.92, baseAngle: -Math.PI * 0.66 }
+        ];
+
+        origins.forEach(function (src) {
+          for (let i = 0; i < 38; i++) {
+            const spread = (Math.random() - 0.5) * 0.52;
+            const angle = src.baseAngle + spread;
+            const speed = 5.5 + Math.random() * 7.5;
+            particles.push({
+              kind: 'confetti',
+              x: src.x,
+              y: src.y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              gravity: 0.16,
+              drag: 0.98,
+              w: 6 + Math.random() * 6,
+              h: 3.5 + Math.random() * 4,
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.25,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              alpha: 1,
+              decay: 0.01 + Math.random() * 0.008
+            });
+          }
+        });
+      }
+
+      function stepFx() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0 || p.y > height + 40) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+
+          if (p.kind === 'spark') {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            p.rot += p.vRot;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+
+          ctx.restore();
+        }
+
+        if (canSpawnMore || particles.length > 0) {
+          animId = requestAnimationFrame(stepFx);
+        } else {
+          animId = null;
+        }
+      }
+
+      function stopFireworksSpawning() {
+        canSpawnMore = false;
+        if (burstTimer) {
+          clearInterval(burstTimer);
+          burstTimer = null;
+        }
+        if (stopTimer) {
+          clearTimeout(stopTimer);
+          stopTimer = null;
+        }
+      }
+
+      function openOverlay() {
+        resizeFx();
+        document.body.style.overflow = 'hidden';
+        overlay.classList.add('is-open');
+        canSpawnMore = true;
+
+        spawnPopperVolley();
+        spawnFireworkBurst(width * 0.25, height * 0.26);
+        spawnFireworkBurst(width * 0.75, height * 0.24);
+        stepFx();
+
+        burstTimer = setInterval(function () {
+          if (!canSpawnMore || !overlay.classList.contains('is-open')) return;
+          const rx = width * (0.18 + Math.random() * 0.64);
+          const ry = height * (0.16 + Math.random() * 0.26);
+          spawnFireworkBurst(rx, ry);
+          if (Math.random() > 0.5) {
+            spawnPopperVolley();
+          }
+        }, 900);
+
+        stopTimer = setTimeout(stopFireworksSpawning, DURATION_MS);
+      }
+
+      function closeOverlay() {
+        stopFireworksSpawning();
+        overlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+        particles.length = 0;
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      closeBtn.addEventListener('click', closeOverlay);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeOverlay();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeOverlay();
+        }
+      });
+      window.addEventListener('resize', resizeFx);
+
+      openOverlay();
+    })();
+  </script>
+
+  <canvas id="snow-canvas" aria-hidden="true" style="
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+  "></canvas>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) return;
+
+      let width = 0;
+      let height = 0;
+      const flakesCount = 55;
+      const flakes = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createFlake(randomY = false) {
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -10 - Math.random() * 40,
+          r: 1.3 + Math.random() * 2.4,
+          speedY: 0.6 + Math.random() * 1.1,
+          drift: (Math.random() - 0.5) * 0.6,
+          phase: Math.random() * Math.PI * 2,
+          opacity: 0.25 + Math.random() * 0.45
+        };
+      }
+
+      function init() {
+        resize();
+        flakes.length = 0;
+        for (let i = 0; i < flakesCount; i++) {
+          flakes.push(createFlake(true));
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.phase += 0.015;
+          f.y += f.speedY;
+          f.x += f.drift + Math.sin(f.phase) * 0.35;
+
+          if (f.y > height + 12) {
+            flakes[i] = createFlake(false);
+            continue;
+          }
+          if (f.x < -12) f.x = width + 12;
+          if (f.x > width + 12) f.x = -12;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      init();
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
