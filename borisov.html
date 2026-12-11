@@ -380,30 +380,34 @@
     @media (max-width: 760px) {
       .hero {
         min-height: auto;
-        padding-bottom: 16px;
+        padding-bottom: 0;
       }
       .hero-stripes {
         right: 2%;
         gap: 14px;
       }
       .hero-left {
-        padding-bottom: 14px;
+        padding-bottom: 12px;
       }
       .hero-right {
         position: static;
         justify-content: center;
-        margin-top: 6px;
+        align-items: flex-end;
+        margin-top: 0;
+        line-height: 0;
       }
       .hero-photo {
-        max-width: 280px;
-        max-height: 270px;
+        width: auto;
+        max-width: 340px;
+        max-height: 330px;
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: scale(1.16);
+        transform-origin: bottom center;
       }
       .hero-emblem {
-        right: 5%;
-        top: 60%;
-        width: clamp(180px, 50vw, 260px);
+        right: 4%;
+        top: 38%;
+        width: clamp(175px, 48vw, 250px);
       }
       .stat-grid {
         grid-template-columns: repeat(2, 1fr);
