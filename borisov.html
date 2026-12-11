@@ -186,11 +186,9 @@
       object-fit: contain;
       object-position: bottom center;
       display: block;
+      opacity: 1;
       transform: translateY(4px) scale(1.18);
       transform-origin: bottom center;
-      mix-blend-mode: lighten;
-      -webkit-mask-image: radial-gradient(ellipse 78% 90% at 56% 50%, #000 64%, transparent 100%);
-      mask-image: radial-gradient(ellipse 78% 90% at 56% 50%, #000 64%, transparent 100%);
     }
 
     /* Нижняя часть с биографией, хайлайтами и статистикой на заданном тёмном фоне */
@@ -386,7 +384,7 @@
       }
       .hero-stripes {
         right: 2%;
-        gap: 1.1cm;
+        gap: 14px;
       }
       .hero-left {
         padding-bottom: 14px;
@@ -399,7 +397,8 @@
       .hero-photo {
         max-width: 280px;
         max-height: 270px;
-        transform: translateY(0) scale(1.08);
+        opacity: 1;
+        transform: translateY(0) scale(1);
       }
       .hero-emblem {
         right: 5%;
