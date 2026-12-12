@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Артём Борисов — Профиль</title>
+  <title>Николай Салов — Профиль</title>
   <style>
     :root {
       --bg: #11241e;
@@ -32,7 +32,7 @@
       min-height: 100vh;
     }
 
-    /* Тёмно-зелёный клубный баннер игрока */
+    /* Тёмно-зелёный клубный баннер игрока — высоту не меняем */
     .hero {
       position: relative;
       background: linear-gradient(120deg, var(--green-darker) 0%, var(--green-dark) 55%, #1f473e 100%);
@@ -48,7 +48,7 @@
       top: auto;
       right: 4%;
       bottom: 0;
-      height: 360px;
+      height: 350px;
       display: flex;
       align-items: stretch;
       gap: 2cm;
@@ -135,8 +135,9 @@
 
     .role-row {
       display: flex;
-      align-items: baseline;
-      gap: 28px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
       margin-top: 20px;
       text-transform: uppercase;
     }
@@ -153,7 +154,7 @@
     }
 
     .bio-row {
-      margin-top: 26px;
+      margin-top: 22px;
     }
 
     .bio-label {
@@ -169,38 +170,37 @@
       letter-spacing: 0.3px;
     }
 
-    /* Позиция и масштаб игрока */
     .hero-right {
       position: absolute;
       right: 9%;
       bottom: 0;
       z-index: 2;
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: flex-end;
       pointer-events: none;
     }
 
     .hero-photo {
       width: auto;
-      max-width: 420px;
-      max-height: 360px;
+      max-width: 390px;
+      max-height: 335px;
       object-fit: contain;
-      object-position: bottom center;
+      object-position: bottom right;
       display: block;
       opacity: 1;
-      transform: translateY(4px) scale(1.18);
-      transform-origin: bottom center;
+      transform: translateX(-7px) scale(1.12);
+      transform-origin: bottom right;
     }
 
-    /* Нижняя часть с биографией, хайлайтами и статистикой на заданном тёмном фоне */
+    /* Нижняя часть на заданном тёмном фоне: биография, видео, статистика */
     .content {
       max-width: 1040px;
       margin: 0 auto;
       padding: 24px 20px 36px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .card {
@@ -223,7 +223,7 @@
     .bio-text {
       color: var(--text);
       font-size: 0.96rem;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .bio-text p + p {
@@ -240,10 +240,12 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .video-wrap video {
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      border: 0;
       display: block;
     }
 
@@ -409,7 +411,7 @@
         max-width: 340px;
         max-height: 330px;
         opacity: 1;
-        transform: translateX(6%) scale(1.16);
+        transform: translateX(22px) scale(1.16);
         transform-origin: bottom center;
       }
       .hero-emblem {
@@ -446,17 +448,17 @@
 
       <div class="hero-grid">
         <div class="hero-left">
-          <h1 class="player-name-big" id="player-full-name">АРТЕМ<br>БОРИСОВ</h1>
+          <h1 class="player-name-big" id="player-full-name">НИКОЛАЙ<br>САЛОВ</h1>
 
           <div class="role-row">
-            <div class="role-pos">ВРАТАРЬ</div>
-            <div class="role-num">№20</div>
+            <div class="role-pos">ПОЛУЗАЩИТНИК</div>
+            <div class="role-num">№77</div>
           </div>
 
           <div class="bio-row">
             <div>
               <div class="bio-label">Дата рождения</div>
-              <div class="bio-val" id="player-birthdate">20.10.1997</div>
+              <div class="bio-val" id="player-birthdate">13.12.1997</div>
             </div>
           </div>
         </div>
@@ -464,7 +466,7 @@
     </div>
 
     <div class="hero-right">
-      <img src="borisov (2).png" alt="Артем Борисов" class="hero-photo">
+      <img src="salovpng.png" alt="Николай Салов" class="hero-photo">
     </div>
   </section>
 
@@ -472,37 +474,39 @@
     <div class="card">
       <div class="stat-title">Биография</div>
       <div class="bio-text">
-        <p>Настоящий супергерой! Кроме защиты ворот команды, успевает совмещать спасение мира. По словам одноклубников, может совмещать ночную деятельность по спасению мира от зла в виде алкогольных напитков (напитки часто побеждают) с утренними матчами команды Редко пропускает мячи, так как ворота постоянно запаутинены. Также часто бывает замечен в постройке подземных путей. Имеет безграничное количество прозвищ, что рядом с ним, Билли Милиган просто молча держит его балон Ординарного.</p>
+        <p>Его ударов боятся все. Абсолютно все! Даже он сам. Вратари соперников дрожат от его ударов, а ещё больше дрожат зрители на втором этаже Спорткомплекса ГЦНК. Если Николай играет на открытой площадке, птицы над этой плошадкой не летают.Совмещает матчи Наполи с тренировками и играми под знаменем балашовского Хопра. Для него футбол настоящий театр, а время между матчами - антракт, во время которого Николай идёт в Буфет. Является образцовым капитаном команды. Никогда не пропускает матчи (за исключение того, если сильно передегустирует продукты в Буфете)  .</p>
       </div>
     </div>
 
     <div class="card">
       <div class="stat-title">Лучшие хайлайты</div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline>
-          <source src="borisov-highlights.mp4" type="video/mp4">
-          Ваш браузер не поддерживает воспроизведение видео.
-        </video>
+        <iframe
+          src="https://vk.ru/video-212536054_456239134"
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+          allowfullscreen
+          title="Лучшие хайлайты — Николай Салов">
+        </iframe>
       </div>
     </div>
 
     <div class="card">
       <div class="stat-title">Статистика за клуб</div>
       <div class="stat-grid">
-        <div class="stat-box"><div class="stat-val">94</div><div class="stat-lbl">Матчи</div></div>
-        <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">Голы</div></div>
-        <div class="stat-box"><div class="stat-val">14</div><div class="stat-lbl">Пасы</div></div>
-        <div class="stat-box"><div class="stat-val">17</div><div class="stat-lbl">Гол + Пас</div></div>
+        <div class="stat-box"><div class="stat-val">166</div><div class="stat-lbl">Матчи</div></div>
+        <div class="stat-box"><div class="stat-val">84</div><div class="stat-lbl">Голы</div></div>
+        <div class="stat-box"><div class="stat-val">104</div><div class="stat-lbl">Пасы</div></div>
+        <div class="stat-box"><div class="stat-val">188</div><div class="stat-lbl">Гол + Пас</div></div>
       </div>
     </div>
   </main>
 
-  <!-- Полноэкранный поздравительный оверлей (только в день рождения) -->
+  <!-- Полноэкранный поздравительный оверлей -->
   <div class="bday-overlay" id="bday-overlay" role="dialog" aria-modal="true" aria-labelledby="bday-heading">
     <canvas class="bday-fx-canvas" id="bday-fx-canvas" aria-hidden="true"></canvas>
     <div class="bday-modal">
       <h2 class="bday-heading" id="bday-heading">С днём рождения!</h2>
-      <div class="bday-player-name" id="bday-player-name">АРТЕМ БОРИСОВ</div>
+      <div class="bday-player-name" id="bday-player-name">НИКОЛАЙ САЛОВ</div>
       <p class="bday-wish">
         От лица «ФК НАПОЛИ САРАТОВ» желаем счастья, здоровья, исполнения всех желаний, покидать футбольное поле без травм и с положительным результатом.
       </p>
@@ -530,7 +534,6 @@
       const birthMonth = parseInt(match[2], 10) - 1;
       const now = new Date();
 
-      // Плашка, поздравление, салют и хлопушки запускаются только в сам день рождения (20 октября)
       const isTodayBirthday = now.getDate() === birthDay && now.getMonth() === birthMonth;
       if (!isTodayBirthday) return;
 
