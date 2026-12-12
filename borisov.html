@@ -42,12 +42,13 @@
       overflow: hidden;
     }
 
-    /* Белые наклонные линии справа */
+    /* Белые наклонные линии справа — в один рост с игроком */
     .hero-stripes {
       position: absolute;
-      top: -24px;
+      top: auto;
       right: 4%;
-      bottom: -24px;
+      bottom: 0;
+      height: 360px;
       display: flex;
       align-items: stretch;
       gap: 2cm;
@@ -57,6 +58,7 @@
 
     .hero-stripe {
       width: 6px;
+      height: 100%;
       background: var(--white-stripe);
       transform: skewX(-24deg);
       border-radius: 2px;
@@ -383,7 +385,10 @@
         padding-bottom: 0;
       }
       .hero-stripes {
+        top: auto;
         right: 2%;
+        bottom: 0;
+        height: 350px;
         gap: 14px;
         z-index: 0;
       }
