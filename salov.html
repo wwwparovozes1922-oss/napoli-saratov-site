@@ -42,12 +42,13 @@
       overflow: hidden;
     }
 
-    /* Белые наклонные линии сзади игрока */
+    /* Белые наклонные линии справа — в один рост с игроком */
     .hero-stripes {
       position: absolute;
-      top: -24px;
+      top: auto;
       right: 4%;
-      bottom: -24px;
+      bottom: 0;
+      height: 350px;
       display: flex;
       align-items: stretch;
       gap: 2cm;
@@ -57,6 +58,7 @@
 
     .hero-stripe {
       width: 6px;
+      height: 100%;
       background: var(--white-stripe);
       transform: skewX(-24deg);
       border-radius: 2px;
@@ -133,8 +135,9 @@
 
     .role-row {
       display: flex;
-      align-items: baseline;
-      gap: 28px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
       margin-top: 20px;
       text-transform: uppercase;
     }
@@ -151,7 +154,7 @@
     }
 
     .bio-row {
-      margin-top: 26px;
+      margin-top: 22px;
     }
 
     .bio-label {
@@ -384,7 +387,10 @@
         padding-bottom: 0;
       }
       .hero-stripes {
+        top: auto;
         right: 2%;
+        bottom: 0;
+        height: 350px;
         gap: 14px;
         z-index: 0;
       }
