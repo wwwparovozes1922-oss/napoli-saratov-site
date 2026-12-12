@@ -1000,6 +1000,92 @@
         filter: brightness(1.35);
       }
     }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .wrap {
+      max-width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 12px 64px;
+      }
+
+      .section-card {
+        padding: 16px 14px;
+        border-radius: 14px;
+      }
+
+      .header-stripes {
+        gap: 14px;
+        right: 8px;
+      }
+
+      .match-stripes-group {
+        gap: 14px;
+      }
+
+      .matchup {
+        gap: 14px;
+      }
+
+      .team-box {
+        min-width: 96px;
+      }
+
+      .past-card {
+        padding: 10px 12px;
+      }
+
+      .birthday-card {
+        padding: 12px 14px;
+        gap: 12px;
+      }
+
+      .birthday-photo {
+        width: 58px;
+        height: 58px;
+      }
+
+      .snowflake {
+        opacity: 0.55;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .title {
+        font-size: 1.12rem;
+      }
+
+      .emblem-santa::after {
+        top: -36px;
+        left: -56px;
+        width: 48px;
+        height: 36px;
+      }
+
+      .countdown {
+        gap: 8px;
+      }
+
+      .cd-box {
+        padding: 10px 6px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .beer-input-row {
+        flex-direction: column;
+      }
+
+      .beer-input-row button {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1044,7 +1130,7 @@
       <div class="history-layout">
         <div class="history-text" id="club-history">
           <p>
-            С весны на лето 2015 года, преступность в Саратове снизилась в несколько раз. Причиной тому стало, что все маргинальные личности собирались вместе на, так называемой, "Легенда-Арена". Ребята каждый собирались и оттачивали своё мастерство во владении с мячом. Это не осталось без внимания Васильева Михаила, который собрал команду и заявил для участия в двором любительском футбольном турнире. 
+            С весны на лето 2015 года, преступность в Саратове снизилась в несколько раз. Причиной тому стало, что все маргинальные личности собирались вместе на, так называемой, "Легенда-Арена". Ребята каждый собирались и оттачивали своё мастерство во владении с мячом. Это не осталось без внимания Васильева Михаила, который собрал команду и заявил для участия в двором любительском футбольном турнире.
           </p>
           <p>
             Спустя время, Васильева Михаила начала угнетать ситуация, что никто не может вовремя скинуть денежные средства за игру и он сложил полномочия, при это оставаясь действующим игроком. Капитанская повязка перешла к Лемехову Максиму.
@@ -1231,10 +1317,11 @@
     .beer-box {
       width: 100%;
       max-width: 440px;
+      overflow: hidden;
       background: linear-gradient(145deg, #142d27 0%, #1b3b34 100%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 16px;
-      padding: 24px 22px;
+      padding: 24px 20px;
       color: #ffffff;
       text-align: center;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
@@ -1255,13 +1342,16 @@
 
     .beer-input-row {
       display: flex;
-      gap: 10px;
+      align-items: stretch;
+      gap: 8px;
       margin-top: 18px;
+      width: 100%;
     }
 
     .beer-input-row input {
-      flex: 1;
-      padding: 11px 14px;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(10, 23, 19, 0.75);
@@ -1277,12 +1367,14 @@
 
     .beer-input-row button,
     .beer-enter-btn {
-      padding: 11px 18px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 11px 14px;
       border-radius: 10px;
       border: none;
       background: #22c55e;
       color: #081711;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 900;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.1s ease;
@@ -1801,7 +1893,7 @@
       sectionEl.style.display = 'block';
     })();
 
-   // Кнопка «Билеты» в навигации + свой аудиофайл
+    // Кнопка «Билеты» в навигации + свой аудиофайл
     (function () {
       const openBtn = document.getElementById('tickets-open-btn');
       const closeBtn = document.getElementById('tickets-close-btn');
