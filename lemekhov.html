@@ -42,12 +42,13 @@
       overflow: hidden;
     }
 
-    /* Белые наклонные линии справа */
+    /* Белые наклонные линии справа — в один рост с игроком */
     .hero-stripes {
       position: absolute;
-      top: -24px;
+      top: auto;
       right: 4%;
-      bottom: -24px;
+      bottom: 0;
+      height: 350px;
       display: flex;
       align-items: stretch;
       gap: 2cm;
@@ -57,6 +58,7 @@
 
     .hero-stripe {
       width: 6px;
+      height: 100%;
       background: var(--white-stripe);
       transform: skewX(-24deg);
       border-radius: 2px;
@@ -133,8 +135,9 @@
 
     .role-row {
       display: flex;
-      align-items: baseline;
-      gap: 28px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
       margin-top: 20px;
       text-transform: uppercase;
     }
@@ -151,7 +154,7 @@
     }
 
     .bio-row {
-      margin-top: 26px;
+      margin-top: 22px;
     }
 
     .bio-label {
@@ -277,8 +280,11 @@
         padding-bottom: 0;
       }
       .hero-stripes {
-        right: 0;
-        gap: 12px;
+        top: auto;
+        right: 2%;
+        bottom: 0;
+        height: 350px;
+        gap: 14px;
         z-index: 0;
       }
       .hero-left {
@@ -295,10 +301,10 @@
       }
       .hero-photo {
         width: auto;
-        max-width: 280px;
-        max-height: 270px;
+        max-width: 320px;
+        max-height: 315px;
         opacity: 1;
-        transform: translateX(14px) scale(1);
+        transform: translateX(14px) scale(1.12);
         transform-origin: bottom center;
       }
       .hero-emblem {
@@ -317,7 +323,6 @@
 
   <section class="hero">
     <div class="hero-stripes" aria-hidden="true">
-      <span class="hero-stripe"></span>
       <span class="hero-stripe"></span>
       <span class="hero-stripe"></span>
       <span class="hero-stripe"></span>
