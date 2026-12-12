@@ -173,25 +173,25 @@
     /* Координаты игрока */
     .hero-right {
       position: absolute;
-      right: 17%;
+      right: 9%;
       bottom: 0;
       z-index: 2;
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: flex-end;
       pointer-events: none;
     }
 
     .hero-photo {
       width: auto;
-      max-width: 340px;
-      max-height: 310px;
+      max-width: 390px;
+      max-height: 335px;
       object-fit: contain;
-      object-position: bottom center;
+      object-position: bottom right;
       display: block;
       opacity: 1;
-      transform: translateX(0) scale(1);
-      transform-origin: bottom center;
+      transform: translateX(-7px) scale(1.12);
+      transform-origin: bottom right;
     }
 
     /* Нижняя часть на тёмном фоне: биография, лучшие хайлайты, статистика */
@@ -301,10 +301,10 @@
       }
       .hero-photo {
         width: auto;
-        max-width: 320px;
-        max-height: 315px;
+        max-width: 325px;
+        max-height: 330px;
         opacity: 1;
-        transform: translateX(14px) scale(1.12);
+        transform: translateX(36px) scale(1.12);
         transform-origin: bottom center;
       }
       .hero-emblem {
