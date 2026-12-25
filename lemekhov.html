@@ -385,6 +385,7 @@
       .hero {
         min-height: auto;
         padding-bottom: 0;
+        overflow: hidden;
       }
       .hero-stripes {
         top: 0;
@@ -397,21 +398,24 @@
       .hero-left {
         position: relative;
         z-index: 3;
-        padding-bottom: 16px;
+        padding-bottom: 12px;
       }
       .hero-right {
         position: relative;
         z-index: 2;
         width: 100%;
+        height: 280px;
+        display: flex;
         justify-content: center;
         align-items: flex-end;
-        margin-top: 0;
-        line-height: 0;
+        overflow: hidden;
       }
       .hero-photo {
         width: auto;
-        max-width: 340px;
-        height: 360px;
+        max-width: 300px;
+        height: 100%;
+        object-fit: contain;
+        object-position: center bottom;
         opacity: 1;
         transform: none;
         transform-origin: bottom center;
