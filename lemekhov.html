@@ -19,7 +19,7 @@
       --white-stripe: rgba(255, 255, 255, 0.22);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -32,6 +32,7 @@
       min-height: 100vh;
     }
 
+    /* Тёмно-зелёный клубный баннер игрока */
     .hero {
       position: relative;
       background: linear-gradient(120deg, var(--green-darker) 0%, var(--green-dark) 55%, #1f473e 100%);
@@ -41,6 +42,7 @@
       overflow: hidden;
     }
 
+    /* Белые наклонные линии справа — строго от верхней до нижней границы баннера */
     .hero-stripes {
       position: absolute;
       top: 0;
@@ -63,6 +65,7 @@
       flex-shrink: 0;
     }
 
+    /* Эмблема клуба на фоне тёмно-зелёного баннера */
     .hero-emblem {
       position: absolute;
       right: 30%;
@@ -166,9 +169,10 @@
       letter-spacing: 0.3px;
     }
 
+    /* Позиция и масштаб игрока */
     .hero-right {
       position: absolute;
-      right: 9%;
+      right: 17%;
       bottom: 0;
       z-index: 2;
       display: flex;
@@ -178,17 +182,18 @@
     }
 
     .hero-photo {
-      width: auto;
+      width: 100%;
       max-width: 420px;
-      max-height: 360px;
+      height: 300px;
       object-fit: contain;
-      object-position: bottom center;
+      object-position: center bottom;
       display: block;
       opacity: 1;
       transform: translateY(4px) scale(1.18);
       transform-origin: bottom center;
     }
 
+    /* Нижняя часть с биографией, хайлайтами и статистикой на заданном тёмном фоне */
     .content {
       max-width: 1040px;
       margin: 0 auto;
@@ -218,7 +223,7 @@
     .bio-text {
       color: var(--text);
       font-size: 0.96rem;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .bio-text p + p {
@@ -235,13 +240,9 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .video-wrap video,
-    .video-wrap iframe {
-      position: absolute;
-      inset: 0;
+    .video-wrap video {
       width: 100%;
       height: 100%;
-      border: 0;
       object-fit: cover;
       display: block;
     }
@@ -272,6 +273,7 @@
       margin-top: 4px;
     }
 
+    /* Полноэкранная праздничная плашка ко дню рождения */
     .bday-overlay {
       position: fixed;
       inset: 0;
@@ -403,11 +405,11 @@
         line-height: 0;
       }
       .hero-photo {
-        width: auto;
+        width: 100%;
         max-width: 340px;
-        max-height: 330px;
+        height: 330px;
         opacity: 1;
-        transform: translateX(6%) scale(1.16);
+        transform: translateX(-4%) scale(1.16);
         transform-origin: bottom center;
       }
       .hero-emblem {
@@ -495,6 +497,7 @@
     </div>
   </main>
 
+  <!-- Полноэкранный поздравительный оверлей (только в день рождения) -->
   <div class="bday-overlay" id="bday-overlay" role="dialog" aria-modal="true" aria-labelledby="bday-heading">
     <canvas class="bday-fx-canvas" id="bday-fx-canvas" aria-hidden="true"></canvas>
     <div class="bday-modal">
