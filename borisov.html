@@ -172,7 +172,7 @@
     /* Позиция и масштаб игрока */
     .hero-right {
       position: absolute;
-      right: 7%;
+      right: 9%;
       bottom: 0;
       z-index: 2;
       display: flex;
@@ -183,7 +183,7 @@
 
     .hero-photo {
       width: auto;
-      max-width: 450px;
+      max-width: 420px;
       max-height: 360px;
       object-fit: contain;
       object-position: bottom center;
@@ -379,24 +379,29 @@
       transform: translateY(-2px);
     }
 
-    @media (max-width: 700px) {
+    /* Мобильная версия — строго по эталону Салова */
+    @media (max-width: 760px) {
       .hero {
         min-height: auto;
-        padding-bottom: 0;
+        padding: 24px 20px 0;
       }
       .hero-stripes {
-        top: 0;
+        top: -24px;
         right: 2%;
-        bottom: 0;
-        height: 100%;
+        bottom: -24px;
+        height: auto;
         gap: 14px;
         z-index: 0;
+      }
+      .hero-stripe {
+        height: auto;
       }
       .hero-left {
         padding-bottom: 12px;
       }
       .hero-right {
         position: relative;
+        right: auto;
         z-index: 2;
         width: 100%;
         justify-content: center;
@@ -409,7 +414,7 @@
         max-width: 340px;
         max-height: 330px;
         opacity: 1;
-        transform: translateX(6%) scale(1.16);
+        transform: translateX(22px) scale(1.16);
         transform-origin: bottom center;
       }
       .hero-emblem {
