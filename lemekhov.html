@@ -32,7 +32,6 @@
       min-height: 100vh;
     }
 
-    /* Тёмно-зелёный клубный баннер игрока */
     .hero {
       position: relative;
       background: linear-gradient(120deg, var(--green-darker) 0%, var(--green-dark) 55%, #1f473e 100%);
@@ -42,7 +41,6 @@
       overflow: hidden;
     }
 
-    /* Белые наклонные линии справа — строго от верхней до нижней границы баннера */
     .hero-stripes {
       position: absolute;
       top: 0;
@@ -65,7 +63,6 @@
       flex-shrink: 0;
     }
 
-    /* Эмблема клуба на фоне тёмно-зелёного баннера */
     .hero-emblem {
       position: absolute;
       right: 30%;
@@ -169,7 +166,6 @@
       letter-spacing: 0.3px;
     }
 
-    /* Позиция и масштаб игрока */
     .hero-right {
       position: absolute;
       right: 17%;
@@ -193,7 +189,6 @@
       transform-origin: bottom center;
     }
 
-    /* Нижняя часть с биографией, хайлайтами и статистикой на заданном тёмном фоне */
     .content {
       max-width: 1040px;
       margin: 0 auto;
@@ -273,7 +268,6 @@
       margin-top: 4px;
     }
 
-    /* Полноэкранная праздничная плашка ко дню рождения */
     .bday-overlay {
       position: fixed;
       inset: 0;
@@ -428,7 +422,6 @@
   </style>
 </head>
 <body>
-
   <section class="hero">
     <div class="hero-stripes" aria-hidden="true">
       <span class="hero-stripe"></span>
@@ -497,7 +490,6 @@
     </div>
   </main>
 
-  <!-- Полноэкранный поздравительный оверлей (только в день рождения) -->
   <div class="bday-overlay" id="bday-overlay" role="dialog" aria-modal="true" aria-labelledby="bday-heading">
     <canvas class="bday-fx-canvas" id="bday-fx-canvas" aria-hidden="true"></canvas>
     <div class="bday-modal">
@@ -530,8 +522,7 @@
       const birthMonth = parseInt(match[2], 10) - 1;
       const now = new Date();
 
-      const isTodayBirthday = now.getDate() === birthDay && now.getMonth() === birthMonth;
-      if (!isTodayBirthday) return;
+      if (now.getDate() !== birthDay || now.getMonth() !== birthMonth) return;
 
       if (nameEl && modalNameEl) {
         modalNameEl.textContent = nameEl.textContent.replace(/\s+/g, ' ').trim();
@@ -655,14 +646,10 @@
 
       function stopFireworksSpawning() {
         canSpawnMore = false;
-        if (burstTimer) {
-          clearInterval(burstTimer);
-          burstTimer = null;
-        }
-        if (stopTimer) {
-          clearTimeout(stopTimer);
-          stopTimer = null;
-        }
+        if (burstTimer) clearInterval(burstTimer);
+        if (stopTimer) clearTimeout(stopTimer);
+        burstTimer = null;
+        stopTimer = null;
       }
 
       function openOverlay() {
@@ -681,9 +668,7 @@
           const rx = width * (0.18 + Math.random() * 0.64);
           const ry = height * (0.16 + Math.random() * 0.26);
           spawnFireworkBurst(rx, ry);
-          if (Math.random() > 0.5) {
-            spawnPopperVolley();
-          }
+          if (Math.random() > 0.5) spawnPopperVolley();
         }, 900);
 
         stopTimer = setTimeout(stopFireworksSpawning, DURATION_MS);
@@ -693,10 +678,8 @@
         stopFireworksSpawning();
         overlay.classList.remove('is-open');
         document.body.style.overflow = '';
-        if (animId) {
-          cancelAnimationFrame(animId);
-          animId = null;
-        }
+        if (animId) cancelAnimationFrame(animId);
+        animId = null;
         particles.length = 0;
         ctx.clearRect(0, 0, width, height);
       }
@@ -706,9 +689,7 @@
         if (e.target === overlay) closeOverlay();
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
-          closeOverlay();
-        }
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeOverlay();
       });
       window.addEventListener('resize', resizeFx);
 
@@ -731,8 +712,7 @@
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
 
-      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReduced) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       let width = 0;
       let height = 0;
@@ -763,9 +743,7 @@
       function init() {
         resize();
         flakes.length = 0;
-        for (let i = 0; i < flakesCount; i++) {
-          flakes.push(createFlake(true));
-        }
+        for (let i = 0; i < flakesCount; i++) flakes.push(createFlake(true));
       }
 
       function draw() {
