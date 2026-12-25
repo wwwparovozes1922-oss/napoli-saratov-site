@@ -42,13 +42,13 @@
       overflow: hidden;
     }
 
-    /* Белые наклонные линии справа — в один рост с игроком */
+    /* Белые наклонные линии справа — строго от верхней до нижней границы баннера */
     .hero-stripes {
       position: absolute;
-      top: auto;
+      top: 0;
       right: 4%;
       bottom: 0;
-      height: 350px;
+      height: 100%;
       display: flex;
       align-items: stretch;
       gap: 2cm;
@@ -134,27 +134,26 @@
     }
 
     .role-row {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
       margin-top: 20px;
       text-transform: uppercase;
     }
 
     .role-pos {
+      display: block;
       font-size: clamp(1rem, 2.2vw, 1.35rem);
       font-weight: 800;
       letter-spacing: 0.6px;
     }
 
     .role-num {
+      display: block;
+      margin-top: 6px;
       font-size: clamp(1.1rem, 2.4vw, 1.45rem);
       font-weight: 800;
     }
 
     .bio-row {
-      margin-top: 22px;
+      margin-top: 26px;
     }
 
     .bio-label {
@@ -170,38 +169,38 @@
       letter-spacing: 0.3px;
     }
 
-    /* Координаты игрока */
+    /* Позиция и масштаб игрока */
     .hero-right {
       position: absolute;
-      right: 9%;
+      right: 17%;
       bottom: 0;
       z-index: 2;
       display: flex;
-      justify-content: flex-end;
+      justify-content: center;
       align-items: flex-end;
       pointer-events: none;
     }
 
     .hero-photo {
       width: auto;
-      max-width: 390px;
-      max-height: 335px;
+      max-width: 420px;
+      max-height: 300px;
       object-fit: contain;
-      object-position: bottom right;
+      object-position: bottom center;
       display: block;
       opacity: 1;
-      transform: translateX(-7px) scale(1.12);
-      transform-origin: bottom right;
+      transform: translateY(4px) scale(1.18);
+      transform-origin: bottom center;
     }
 
-    /* Нижняя часть на тёмном фоне: биография, лучшие хайлайты, статистика */
+    /* Нижняя часть с биографией, хайлайтами и статистикой на заданном тёмном фоне */
     .content {
       max-width: 1040px;
       margin: 0 auto;
       padding: 24px 20px 36px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
     .card {
@@ -274,16 +273,122 @@
       margin-top: 4px;
     }
 
+    /* Полноэкранная праздничная плашка ко дню рождения */
+    .bday-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 35%, rgba(28, 66, 56, 0.94) 0%, rgba(10, 22, 18, 0.97) 75%);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .bday-overlay.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .bday-fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10001;
+    }
+
+    .bday-modal {
+      position: relative;
+      z-index: 10002;
+      width: 100%;
+      max-width: 640px;
+      background: linear-gradient(150deg, rgba(27, 59, 52, 0.96) 0%, rgba(17, 36, 30, 0.98) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 20px;
+      padding: 34px 28px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(74, 222, 128, 0.16);
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s ease;
+    }
+
+    .bday-overlay.is-open .bday-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .bday-heading {
+      font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .bday-player-name {
+      margin-top: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .bday-wish {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(9, 20, 16, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--green-light);
+      font-size: clamp(0.98rem, 2.2vw, 1.1rem);
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    .bday-actions {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bday-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 26px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #22c55e;
+      color: #081711;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.32);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .bday-btn:hover {
+      background: var(--green);
+      transform: translateY(-2px);
+    }
+
     @media (max-width: 760px) {
       .hero {
         min-height: auto;
         padding-bottom: 0;
       }
       .hero-stripes {
-        top: auto;
+        top: 0;
         right: 2%;
         bottom: 0;
-        height: 350px;
+        height: 100%;
         gap: 14px;
         z-index: 0;
       }
@@ -301,10 +406,10 @@
       }
       .hero-photo {
         width: auto;
-        max-width: 325px;
+        max-width: 340px;
         max-height: 330px;
         opacity: 1;
-        transform: translateX(36px) scale(1.12);
+        transform: translateX(-4%) scale(1.16);
         transform-origin: bottom center;
       }
       .hero-emblem {
@@ -315,6 +420,9 @@
       }
       .stat-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .bday-modal {
+        padding: 26px 18px 22px;
       }
     }
   </style>
@@ -338,17 +446,17 @@
 
       <div class="hero-grid">
         <div class="hero-left">
-          <h1 class="player-name-big">МАКСИМ<br>ЛЕМЕХОВ</h1>
+          <h1 class="player-name-big" id="player-full-name">МАКСИМ<br>ЛЕМЕХОВ</h1>
 
           <div class="role-row">
-            <div class="role-pos">ПОЛУЗАЩИТНИК</div>
-            <div class="role-num">№23</div>
+            <span class="role-pos">ПОЛУЗАЩИТНИК</span>
+            <span class="role-num">№23</span>
           </div>
 
           <div class="bio-row">
             <div>
               <div class="bio-label">Дата рождения</div>
-              <div class="bio-val">30.01.1997</div>
+              <div class="bio-val" id="player-birthdate">30.01.1997</div>
             </div>
           </div>
         </div>
@@ -388,6 +496,226 @@
       </div>
     </div>
   </main>
+
+  <!-- Полноэкранный поздравительный оверлей (только в день рождения) -->
+  <div class="bday-overlay" id="bday-overlay" role="dialog" aria-modal="true" aria-labelledby="bday-heading">
+    <canvas class="bday-fx-canvas" id="bday-fx-canvas" aria-hidden="true"></canvas>
+    <div class="bday-modal">
+      <h2 class="bday-heading" id="bday-heading">С днём рождения!</h2>
+      <div class="bday-player-name" id="bday-player-name">МАКСИМ ЛЕМЕХОВ</div>
+      <p class="bday-wish">
+        От лица «ФК НАПОЛИ САРАТОВ» желаем счастья, здоровья, исполнения всех желаний, покидать футбольное поле без травм и с положительным результатом.
+      </p>
+      <div class="bday-actions">
+        <button type="button" class="bday-btn" id="bday-close-btn">Продолжить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const birthEl = document.getElementById('player-birthdate');
+      const overlay = document.getElementById('bday-overlay');
+      const closeBtn = document.getElementById('bday-close-btn');
+      const fxCanvas = document.getElementById('bday-fx-canvas');
+      const nameEl = document.getElementById('player-full-name');
+      const modalNameEl = document.getElementById('bday-player-name');
+
+      if (!birthEl || !overlay || !closeBtn || !fxCanvas) return;
+
+      const match = birthEl.textContent.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+      if (!match) return;
+
+      const birthDay = parseInt(match[1], 10);
+      const birthMonth = parseInt(match[2], 10) - 1;
+      const now = new Date();
+
+      const isTodayBirthday = now.getDate() === birthDay && now.getMonth() === birthMonth;
+      if (!isTodayBirthday) return;
+
+      if (nameEl && modalNameEl) {
+        modalNameEl.textContent = nameEl.textContent.replace(/\s+/g, ' ').trim();
+      }
+
+      const ctx = fxCanvas.getContext('2d');
+      const colors = ['#4ade80', '#22c55e', '#facc15', '#38bdf8', '#f472b6', '#ffffff', '#fb923c'];
+      const particles = [];
+      const DURATION_MS = 5000;
+
+      let width = 0;
+      let height = 0;
+      let animId = null;
+      let burstTimer = null;
+      let stopTimer = null;
+      let canSpawnMore = false;
+
+      function resizeFx() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        fxCanvas.width = Math.floor(width * dpr);
+        fxCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnFireworkBurst(cx, cy) {
+        if (!canSpawnMore) return;
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+          const speed = 2.2 + Math.random() * 5.2;
+          particles.push({
+            kind: 'spark',
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.8,
+            gravity: 0.085,
+            drag: 0.985,
+            r: 2 + Math.random() * 2.4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.01
+          });
+        }
+      }
+
+      function spawnPopperVolley() {
+        if (!canSpawnMore) return;
+        const origins = [
+          { x: width * 0.08, y: height * 0.92, baseAngle: -Math.PI * 0.34 },
+          { x: width * 0.92, y: height * 0.92, baseAngle: -Math.PI * 0.66 }
+        ];
+
+        origins.forEach(function (src) {
+          for (let i = 0; i < 38; i++) {
+            const spread = (Math.random() - 0.5) * 0.52;
+            const angle = src.baseAngle + spread;
+            const speed = 5.5 + Math.random() * 7.5;
+            particles.push({
+              kind: 'confetti',
+              x: src.x,
+              y: src.y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              gravity: 0.16,
+              drag: 0.98,
+              w: 6 + Math.random() * 6,
+              h: 3.5 + Math.random() * 4,
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.25,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              alpha: 1,
+              decay: 0.01 + Math.random() * 0.008
+            });
+          }
+        });
+      }
+
+      function stepFx() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0 || p.y > height + 40) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+
+          if (p.kind === 'spark') {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            p.rot += p.vRot;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          }
+
+          ctx.restore();
+        }
+
+        if (canSpawnMore || particles.length > 0) {
+          animId = requestAnimationFrame(stepFx);
+        } else {
+          animId = null;
+        }
+      }
+
+      function stopFireworksSpawning() {
+        canSpawnMore = false;
+        if (burstTimer) {
+          clearInterval(burstTimer);
+          burstTimer = null;
+        }
+        if (stopTimer) {
+          clearTimeout(stopTimer);
+          stopTimer = null;
+        }
+      }
+
+      function openOverlay() {
+        resizeFx();
+        document.body.style.overflow = 'hidden';
+        overlay.classList.add('is-open');
+        canSpawnMore = true;
+
+        spawnPopperVolley();
+        spawnFireworkBurst(width * 0.25, height * 0.26);
+        spawnFireworkBurst(width * 0.75, height * 0.24);
+        stepFx();
+
+        burstTimer = setInterval(function () {
+          if (!canSpawnMore || !overlay.classList.contains('is-open')) return;
+          const rx = width * (0.18 + Math.random() * 0.64);
+          const ry = height * (0.16 + Math.random() * 0.26);
+          spawnFireworkBurst(rx, ry);
+          if (Math.random() > 0.5) {
+            spawnPopperVolley();
+          }
+        }, 900);
+
+        stopTimer = setTimeout(stopFireworksSpawning, DURATION_MS);
+      }
+
+      function closeOverlay() {
+        stopFireworksSpawning();
+        overlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+        particles.length = 0;
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      closeBtn.addEventListener('click', closeOverlay);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeOverlay();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeOverlay();
+        }
+      });
+      window.addEventListener('resize', resizeFx);
+
+      openOverlay();
+    })();
+  </script>
+
   <canvas id="snow-canvas" aria-hidden="true" style="
     position: fixed;
     inset: 0;
