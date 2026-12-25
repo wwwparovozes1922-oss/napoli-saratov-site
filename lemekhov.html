@@ -121,6 +121,8 @@
     }
 
     .hero-left {
+      position: relative;
+      z-index: 3;
       padding-bottom: 34px;
       max-width: 640px;
     }
@@ -182,14 +184,14 @@
     }
 
     .hero-photo {
-      width: 100%;
+      width: auto;
       max-width: 420px;
       height: 300px;
       object-fit: contain;
       object-position: center bottom;
       display: block;
       opacity: 1;
-      transform: translateY(4px) scale(1.18);
+      transform: translateY(4px) scale(1.06);
       transform-origin: bottom center;
     }
 
@@ -393,6 +395,8 @@
         z-index: 0;
       }
       .hero-left {
+        position: relative;
+        z-index: 3;
         padding-bottom: 12px;
       }
       .hero-right {
@@ -405,11 +409,11 @@
         line-height: 0;
       }
       .hero-photo {
-        width: 100%;
-        max-width: 340px;
-        height: 330px;
+        width: auto;
+        max-width: 300px;
+        height: 290px;
         opacity: 1;
-        transform: translateX(-4%) scale(1.16);
+        transform: scale(0.92);
         transform-origin: bottom center;
       }
       .hero-emblem {
